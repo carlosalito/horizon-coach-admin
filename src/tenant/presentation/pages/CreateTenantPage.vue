@@ -6,7 +6,7 @@
           class="create-tenant-page__scene-bg"
           :style="{ backgroundImage: `url(${createTenantBg})` }"
         />
-        <div class="create-tenant-page__scene-overlay" />
+        <div class="create-tenant-page__scene-overlay" /> 
       </div>
 
       <CreateTenantMarketing />
@@ -18,113 +18,59 @@
             <img :src="logoMini" alt="Horizon" class="create-tenant-page__form-logo-img" />
           </div>
 
-          <h2 class="create-tenant-page__form-title">Create your tenant</h2>
-          <p class="create-tenant-page__form-subtitle">Start your 7-day free trial</p>
+          <h2 class="create-tenant-page__form-title">{{ translate('createAdvisory.title') }}</h2>
+          <p class="create-tenant-page__form-subtitle">{{ translate('createAdvisory.subtitle') }}</p>
 
           <q-form ref="formRef" class="create-tenant-page__form" @submit.prevent="submit">
-            <div class="create-tenant-page__field">
-              <label class="create-tenant-page__label" for="company-name">Tenant name</label>
-              <q-input
-                id="company-name"
-                v-model="form.companyName"
-                outlined
-                dense
-                placeholder="e.g. Elite Coaching"
-                :rules="[rules.required]"
-                hide-bottom-space
-                class="create-tenant-page__input"
-              >
-                <template #prepend>
-                  <q-icon name="business" />
-                </template>
-              </q-input>
-            </div>
+            <HorizonInput
+              id="company-name"
+              v-model="form.companyName"
+              :label="translate('createAdvisory.fields.companyName')"
+              :placeholder="translate('createAdvisory.fields.companyNamePlaceholder')"
+              icon="business"
+              :rules="[rules.required]"
+            />
 
-            <div class="create-tenant-page__field">
-              <label class="create-tenant-page__label" for="admin-name">Your name</label>
-              <q-input
-                id="admin-name"
-                v-model="form.adminName"
-                outlined
-                dense
-                placeholder="e.g. John Smith"
-                :rules="[rules.required]"
-                hide-bottom-space
-                class="create-tenant-page__input"
-              >
-                <template #prepend>
-                  <q-icon name="person" />
-                </template>
-              </q-input>
-            </div>
+            <HorizonInput
+              id="admin-name"
+              v-model="form.adminName"
+              :label="translate('createAdvisory.fields.adminName')"
+              :placeholder="translate('createAdvisory.fields.adminNamePlaceholder')"
+              icon="person"
+              :rules="[rules.required]"
+            />
 
-            <div class="create-tenant-page__field">
-              <label class="create-tenant-page__label" for="whatsapp">WhatsApp</label>
-              <q-input
-                id="whatsapp"
-                v-model="form.whatsapp"
-                outlined
-                dense
-                placeholder="(11) 90000-0000"
-                maxlength="15"
-                :rules="[rules.required, rules.whatsapp]"
-                hide-bottom-space
-                class="create-tenant-page__input"
-                @update:model-value="onWhatsappInput"
-              >
-                <template #prepend>
-                  <q-icon name="phone" />
-                </template>
-              </q-input>
-            </div>
+            <HorizonInput
+              id="whatsapp"
+              v-model="form.whatsapp"
+              :label="translate('createAdvisory.fields.whatsapp')"
+              :placeholder="translate('createAdvisory.fields.whatsappPlaceholder')"
+              icon="phone"
+              maxlength="15"
+              :rules="[rules.required, rules.whatsapp]"
+              @update:model-value="onWhatsappInput"
+            />
 
-            <div class="create-tenant-page__field">
-              <label class="create-tenant-page__label" for="email">Email</label>
-              <q-input
-                id="email"
-                v-model="form.email"
-                outlined
-                dense
-                type="email"
-                placeholder="you@email.com"
-                :rules="[rules.required, rules.email]"
-                hide-bottom-space
-                class="create-tenant-page__input"
-              >
-                <template #prepend>
-                  <q-icon name="mail" />
-                </template>
-              </q-input>
-            </div>
+            <HorizonInput
+              id="email"
+              v-model="form.email"
+              type="email"
+              :label="translate('createAdvisory.fields.email')"
+              :placeholder="translate('createAdvisory.fields.emailPlaceholder')"
+              icon="mail"
+              :rules="[rules.required, rules.email]"
+            />
 
-            <div class="create-tenant-page__field">
-              <label class="create-tenant-page__label" for="password">Password</label>
-              <q-input
-                id="password"
-                v-model="form.password"
-                outlined
-                dense
-                :type="showPassword ? 'text' : 'password'"
-                placeholder="Minimum 8 characters"
-                :rules="[rules.required, rules.password]"
-                hide-bottom-space
-                class="create-tenant-page__input"
-              >
-                <template #prepend>
-                  <q-icon name="lock" />
-                </template>
-                <template #append>
-                  <q-btn
-                    flat
-                    round
-                    dense
-                    :icon="showPassword ? 'visibility_off' : 'visibility'"
-                    tabindex="-1"
-                    @click="showPassword = !showPassword"
-                  />
-                </template>
-              </q-input>
-            </div>
+            <HorizonInput
+              id="password"
+              v-model="form.password"
+              type="password"
+              password-toggle
+              :label="translate('createAdvisory.fields.password')"
+              :placeholder="translate('createAdvisory.fields.passwordPlaceholder')"
+              icon="lock"
+              :rules="[rules.required, rules.password]"
+            />
 
             <q-btn
               type="submit"
@@ -134,21 +80,21 @@
               :loading="loading"
               :disable="loading"
             >
-              Start free trial
+              {{ translate('createAdvisory.submit') }}
               <q-icon name="arrow_forward" class="q-ml-sm" />
             </q-btn>
 
             <p class="create-tenant-page__cta-note">
               <q-icon name="lock" size="14px" class="q-mr-xs" />
-              No credit card required. Cancel anytime.
+              {{ translate('createAdvisory.ctaNote') }}
             </p>
           </q-form>
         </div>
 
         <p class="create-tenant-page__login-link">
-          Already have an account?
+          {{ translate('createAdvisory.loginPrompt') }}
           <router-link :to="{ name: 'login' }" class="create-tenant-page__login-anchor">
-            Sign in
+            {{ translate('createAdvisory.loginLink') }}
           </router-link>
         </p>
         </div>
@@ -160,10 +106,12 @@
 <script setup lang="ts">
 import createTenantBg from '@horizon/assets/images/create_tenant_bg.png';
 import logoMini from '@horizon/assets/images/logo_mini.png';
+import { translate } from '@horizon/i18n/presentation/translation';
+import HorizonInput from '@horizon/shared/components/input/HorizonInput.vue';
 import CreateTenantMarketing from '@horizon/tenant/presentation/components/CreateTenantMarketing.vue';
 import { useCreateTenant } from '@horizon/tenant/presentation/composables/use_create_tenant';
 
-const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } = useCreateTenant();
+const { formRef, form, loading, rules, onWhatsappInput, submit } = useCreateTenant();
 </script>
 
 <style scoped>
@@ -177,8 +125,6 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
   --horizon-green-dark: #0f8f32;
   --horizon-text: #ffffff;
   --horizon-text-muted: #a7b0ad;
-  --horizon-input-border: #d8dee3;
-  --horizon-input-bg: #ffffff;
 
   min-height: 100vh;
   min-height: 100dvh;
@@ -192,9 +138,8 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
   .create-tenant-page {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 }
 
@@ -203,17 +148,14 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
-  align-items: center;
+  align-items: start;
   gap: 2.5rem;
   width: 100%;
   max-width: 1440px;
   flex: 1;
-  height: 100%;
-  min-height: 0;
   margin: 0 auto;
   padding: 2.5rem clamp(1.5rem, 4vw, 3rem);
   box-sizing: border-box;
-  overflow: hidden;
 }
 
 .create-tenant-page__scene {
@@ -252,10 +194,10 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
   position: relative;
   z-index: 2;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   width: 100%;
-  padding: 0;
+  padding: 0 0 2rem;
   background: transparent;
 }
 
@@ -298,7 +240,8 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
 .create-tenant-page__form-title {
   margin: 0;
   text-align: center;
-  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
   font-weight: 700;
   line-height: 1.15;
   color: #111;
@@ -307,6 +250,7 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
 .create-tenant-page__form-subtitle {
   margin: 0.25rem 0 2rem;
   text-align: center;
+  font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: 1.2;
   color: #6b7280;
@@ -318,82 +262,12 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
   gap: 1rem;
 }
 
-.create-tenant-page__field {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-}
-
-.create-tenant-page__label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #374151;
-}
-
-.create-tenant-page__input :deep(.q-field__control),
-.create-tenant-page__input :deep(.q-field__marginal) {
-  height: 48px;
-  min-height: 48px;
-}
-
-.create-tenant-page__input :deep(.q-field__control) {
-  border-radius: 10px;
-  background: var(--horizon-input-bg);
-}
-
-.create-tenant-page__input :deep(.q-field--outlined .q-field__control::before) {
-  border-color: var(--horizon-input-border);
-}
-
-.create-tenant-page__input :deep(.q-field--outlined .q-field__control::after) {
-  border-width: 1px;
-}
-
-.create-tenant-page__input :deep(.q-field--outlined.q-field--highlighted .q-field__control::before) {
-  border-color: transparent;
-}
-
-.create-tenant-page__input :deep(.q-field--outlined.q-field--highlighted .q-field__control::after) {
-  border-width: 1px;
-}
-
-.create-tenant-page__input :deep(.q-field--outlined.q-field--focused) {
-  color: var(--horizon-green);
-}
-
-.create-tenant-page__input :deep(.q-field--outlined.q-field--error) {
-  color: var(--q-negative);
-}
-
-.create-tenant-page__input :deep(.q-field__prepend) {
-  color: #9ca3af;
-}
-
-.create-tenant-page__input :deep(.q-field) {
-  padding-bottom: 0;
-}
-
-.create-tenant-page__input :deep(.q-field__bottom) {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  min-height: 0;
-  padding: 0;
-  transform: none !important;
-}
-
-.create-tenant-page__input :deep(.q-field__messages) {
-  line-height: 1.2;
-  font-size: 0.6875rem;
-}
-
 .create-tenant-page__cta {
   width: 100%;
   margin-top: 0.5rem;
   min-height: 52px;
   border-radius: 12px;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   background: var(--horizon-green) !important;
@@ -409,6 +283,7 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
 .create-tenant-page__cta-note {
   margin: 0.75rem 0 0;
   text-align: center;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   color: #9ca3af;
 }
@@ -416,6 +291,7 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
 .create-tenant-page__login-link {
   margin: 1.5rem 0 0;
   text-align: center;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   color: var(--horizon-text-muted);
 }

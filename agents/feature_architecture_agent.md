@@ -97,7 +97,7 @@ src/[feature]/
 └── presentation/
     ├── pages/
     │   └── [Name]Page.vue
-    ├── components/                      # opcional, só desta feature
+    ├── components/                      # par Feature.vue + feature.ts
     ├── composables/
     │   └── use_[feature]_[action].ts
     ├── routes.ts
@@ -113,7 +113,7 @@ src/[feature]/
 | Alias de import | `@horizon/...` (Vite alias em `quasar.config.ts`) |
 | Pastas/arquivos TS | **snake_case** |
 | Páginas Vue | **PascalCase** + `Page.vue` |
-| Componentes Vue | **PascalCase** + nome descritivo |
+| Componentes Vue | **PascalCase** + nome descritivo + par **`feature_name.ts`** (`useFeatureName()`) |
 | Classes | **PascalCase** |
 | Sufixo entidade | `Entity` |
 | Sufixo use case | `UseCase` |
@@ -186,6 +186,7 @@ Se o pedido **viola** a arquitetura, **não implemente**. Responda com:
 |--------|------|
 | Criar feature em `src/domain/entities` global | Recusar; usar `src/[feature]/domain/entities/` |
 | `fetch`/`axios` em página ou componente | Recusar; ficar em `data/data-sources/` |
+| Lógica reativa (`computed`/`ref`) dentro de `.vue` de componente | Recusar; extrair para `feature_name.ts` irmão |
 | Composable injetando `FeatureRepositoryImpl` | Recusar; usar `container.resolve(UseCase)` |
 | Lógica de negócio pesada só no composable | Redirecionar regra para **Entity** |
 | `register_[feature]_dependencies.ts` na raiz de `src/[feature]/` | Recusar; fica em `presentation/` |

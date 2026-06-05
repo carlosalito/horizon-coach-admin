@@ -2,6 +2,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useQuasar } from 'quasar';
 import type { QForm } from 'quasar';
+import { translate } from '@horizon/i18n/presentation/translation';
 import { AppExceptions } from '@horizon/core/domain/entities/error/app_exceptions';
 import { ServiceError } from '@horizon/core/domain/entities/error/service_error';
 import { ValidationError } from '@horizon/core/domain/errors/validation_error';
@@ -16,7 +17,6 @@ export function useCreateTenant() {
   const $q = useQuasar();
   const formRef = ref<QForm | null>(null);
   const loading = ref(false);
-  const showPassword = ref(false);
   const form = ref(new TenantEntity());
   const createdTenant = ref<TenantEntity | null>(null);
 
@@ -55,12 +55,12 @@ export function useCreateTenant() {
       if (error instanceof ServiceError && error.message === AppExceptions.tenantCreateFailed) {
         $q.notify({
           type: 'negative',
-          message: 'Could not create tenant. Please try again.',
+          message: translate(`apiErrorResponse.${error.message}`),
         });
         return;
       }
 
-      $q.notify({ type: 'negative', message: 'Unexpected error. Please try again.' });
+      $q.notify({ type: 'negative', message: translate('generalError.unexpected') });
       throw error;
     } finally {
       loading.value = false;
@@ -71,7 +71,6 @@ export function useCreateTenant() {
     formRef,
     form,
     loading,
-    showPassword,
     createdTenant,
     rules,
     onWhatsappInput,

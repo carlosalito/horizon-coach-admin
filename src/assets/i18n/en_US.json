@@ -1,0 +1,131 @@
+{
+  "generalError": {
+    "title": "Oops! Something went wrong and we cannot continue...",
+    "unexpected": "Unexpected error. Please try again."
+  },
+  "apiErrorResponse": {
+    "unknown": "Something went wrong, please try again in a few minutes or contact the administrator.",
+    "tenant_create_failed": "Could not create your sports coaching consultancy. Please try again.",
+    "tenant_email_already_exists": "This email is already in use."
+  },
+  "auth": {
+    "signIn": {
+      "title": "Sign in",
+      "subtitle": "Login page under construction.",
+      "createAdvisory": "Create sports coaching consultancy"
+    }
+  },
+  "createAdvisory": {
+    "title": "Create your sports consultancy",
+    "subtitle": "Start your 7-day free trial",
+    "submit": "Start free trial",
+    "ctaNote": "No credit card required. Cancel anytime.",
+    "loginPrompt": "Already have an account?",
+    "loginLink": "Sign in",
+    "fields": {
+      "companyName": "Consultancy name",
+      "companyNamePlaceholder": "e.g. Elite Sports Coaching",
+      "adminName": "Your name",
+      "adminNamePlaceholder": "e.g. John Smith",
+      "whatsapp": "WhatsApp",
+      "whatsappPlaceholder": "(11) 90000-0000",
+      "email": "Email",
+      "emailPlaceholder": "you@email.com",
+      "password": "Password",
+      "passwordPlaceholder": "Minimum 8 characters"
+    },
+    "validation": {
+      "required": "Required field",
+      "email": "Invalid email",
+      "password": "Minimum 8 characters",
+      "whatsapp": "Invalid WhatsApp number"
+    },
+    "marketing": {
+      "badge": "SPORTS COACHING PLATFORM",
+      "headline": "Your sports consultancy,",
+      "headlineHighlight": "stronger, connected and data-driven.",
+      "subheadline": "Everything you need to engage athletes, manage your team, and deliver real results.",
+      "benefits": {
+        "community": {
+          "title": "Community that connects",
+          "description": "Create groups, spark interactions, and engage athletes every day."
+        },
+        "analytics": {
+          "title": "Performance analytics",
+          "description": "Track metrics, progress, and results with smart dashboards."
+        },
+        "management": {
+          "title": "Complete athlete management",
+          "description": "Organize training, assessments, communication, and progress in one place."
+        }
+      },
+      "microbenefits": {
+        "trial": "7-day free trial",
+        "noCard": "No credit card required",
+        "setup": "Quick setup"
+      }
+    }
+  },
+  "focusAssessment": {
+    "stepLabel": "Step 2 of 4",
+    "selectionTitle": "Select your consultancy sports",
+    "selectionHint": "You can choose one or more options.",
+    "submit": "Continue",
+    "validation": {
+      "minimumSelection": "Select at least one sport to continue."
+    },
+    "marketing": {
+      "headline": "Welcome to ",
+      "headlineHighlight": "Horizon 🚀",
+      "subheadline": "We're almost there.",
+      "subheadlineDetail": "Tell us which sports are part of your consultancy so we can personalize your experience from day one.",
+      "benefits": {
+        "community": {
+          "title": "Community that drives results",
+          "description": "Create challenges, groups, and rankings to keep your athletes motivated and connected to your consultancy."
+        },
+        "analytics": {
+          "title": "Data-driven performance",
+          "description": "Track progress, consistency, and key indicators to make decisions with more confidence."
+        },
+        "management": {
+          "title": "Everything in one place",
+          "description": "Training, athletes, assessments, communication, and results organized in a single platform."
+        }
+      },
+      "footer": {
+        "title": "Personalized experience",
+        "description": "The sports you select will be used to automatically configure metrics, dashboards, and the most relevant features for your consultancy.",
+        "items": {
+          "indicators": "Sport-specific indicators",
+          "dashboards": "Automatically personalized dashboards",
+          "changeLater": "You can change these choices later"
+        }
+      }
+    },
+    "modalities": {
+      "running": {
+        "title": "Running",
+        "description": "Planning, tracking, and progress for runners."
+      },
+      "triathlon": {
+        "title": "Triathlon",
+        "description": "Integrated management of run, cycling, and swimming."
+      },
+      "swimming": {
+        "title": "Swimming",
+        "description": "Training control and progress for your swimmers."
+      },
+      "cycling": {
+        "title": "Cycling",
+        "description": "Performance tracking for road and MTB athletes."
+      }
+    }
+  },
+  "locale": {
+    "switchLabel": "Select language",
+    "ptBr": "Portuguese",
+    "enUs": "English",
+    "esEs": "Spanish"
+  }
+}

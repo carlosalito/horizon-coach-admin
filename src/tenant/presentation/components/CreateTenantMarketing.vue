@@ -1,25 +1,28 @@
 <template>
   <section class="create-tenant-marketing">
-    <div class="create-tenant-marketing__content">
-      <header class="create-tenant-marketing__brand">
-        <img
-          class="create-tenant-marketing__logo"
-          :src="logoHorizontal"
-          alt="Horizon"
-        />
-      </header>
+    <header class="create-tenant-marketing__topbar">
+      <img
+        class="create-tenant-marketing__logo"
+        :src="logoHorizontal"
+        alt="Horizon"
+      />
+      <div class="create-tenant-marketing__locale">
+        <LocaleSwitcher />
+      </div>
+    </header>
 
-      <span class="create-tenant-marketing__badge">COMPLETE PLATFORM FOR COACHING BUSINESSES</span>
+    <div class="create-tenant-marketing__content">
+      <span class="create-tenant-marketing__badge">{{ badge }}</span>
 
       <h1 class="create-tenant-marketing__headline">
-        Your coaching business,
+        {{ headline }}
         <span class="create-tenant-marketing__headline-highlight">
-          stronger, connected, and data-driven.
+          {{ headlineHighlight }}
         </span>
       </h1>
 
       <p class="create-tenant-marketing__subheadline">
-        Everything you need to engage athletes, manage your team, and deliver real results.
+        {{ subheadline }}
       </p>
 
       <ul class="create-tenant-marketing__benefits">
@@ -55,31 +58,18 @@
 </template>
 
 <script setup lang="ts">
-import logoHorizontal from '@horizon/assets/images/logo_horizontal.png';
+import LocaleSwitcher from '@horizon/i18n/presentation/components/LocaleSwitcher.vue';
+import { useCreateTenantMarketing } from '@horizon/tenant/presentation/components/create_tenant_marketing';
 
-const benefits = [
-  {
-    icon: 'groups',
-    title: 'Community that connects',
-    description: 'Create groups, spark interactions, and engage athletes every day.',
-  },
-  {
-    icon: 'insights',
-    title: 'Performance analytics',
-    description: 'Track metrics, progress, and results with smart dashboards.',
-  },
-  {
-    icon: 'school',
-    title: 'Complete athlete management',
-    description: 'Organize training, assessments, communication, and progress in one place.',
-  },
-] as const;
-
-const microbenefits = [
-  '7-day free trial',
-  'No credit card required',
-  'Set up in under 1 minute',
-] as const;
+const {
+  logoHorizontal,
+  badge,
+  headline,
+  headlineHighlight,
+  subheadline,
+  benefits,
+  microbenefits,
+} = useCreateTenantMarketing();
 </script>
 
 <style scoped>
@@ -93,19 +83,30 @@ const microbenefits = [
   padding: 0;
 }
 
+.create-tenant-marketing__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.create-tenant-marketing__locale {
+  flex-shrink: 0;
+  padding-right: clamp(0.75rem, 2vw, 1.5rem);
+}
+
 .create-tenant-marketing__content {
   position: relative;
   max-width: 500px;
-}
-
-.create-tenant-marketing__brand {
-  margin-bottom: 2.5rem;
 }
 
 .create-tenant-marketing__logo {
   display: block;
   width: min(100%, 220px);
   height: auto;
+  flex-shrink: 0;
 }
 
 .create-tenant-marketing__badge {
@@ -115,6 +116,7 @@ const microbenefits = [
   border: 1px solid var(--horizon-card-border);
   background: var(--horizon-card);
   backdrop-filter: blur(8px);
+  font-family: var(--font-body);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -124,9 +126,10 @@ const microbenefits = [
 
 .create-tenant-marketing__headline {
   margin: 0 0 1.25rem;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.02em;
 }
 
@@ -137,6 +140,7 @@ const microbenefits = [
 
 .create-tenant-marketing__subheadline {
   margin: 0 0 2.5rem;
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--horizon-text-muted);
@@ -177,13 +181,15 @@ const microbenefits = [
 
 .create-tenant-marketing__benefit-text strong {
   display: block;
-  font-size: 0.9375rem;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
 }
 
 .create-tenant-marketing__benefit-text p {
   margin: 0;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--horizon-text-muted);
@@ -194,6 +200,7 @@ const microbenefits = [
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.25rem;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   color: var(--horizon-text-muted);
 }
@@ -201,6 +208,25 @@ const microbenefits = [
 .create-tenant-marketing__microbenefits-sep {
   margin: 0 0.5rem;
   opacity: 0.4;
+}
+
+@media (min-width: 769px) and (max-height: 900px) {
+  .create-tenant-marketing__topbar {
+    margin-bottom: 1.5rem;
+  }
+
+  .create-tenant-marketing__subheadline {
+    margin-bottom: 1.5rem;
+  }
+
+  .create-tenant-marketing__benefits {
+    gap: 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .create-tenant-marketing__benefit {
+    padding: 0.875rem 1rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -213,12 +239,20 @@ const microbenefits = [
     max-width: 100%;
   }
 
-  .create-tenant-marketing__brand {
+  .create-tenant-marketing__topbar {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1rem;
     margin-bottom: 1.5rem;
   }
 
+  .create-tenant-marketing__locale {
+    align-self: flex-end;
+    padding-right: 0;
+  }
+
   .create-tenant-marketing__headline {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
   }
 
   .create-tenant-marketing__subheadline {

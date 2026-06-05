@@ -30,7 +30,8 @@ src/[feature]/
     ├── pages/
     │   └── TicketDetailPage.vue
     ├── components/
-    │   └── TicketForm.vue
+    │   ├── TicketForm.vue
+    │   └── ticket_form.ts              # lógica do componente (useTicketForm)
     ├── composables/
     │   └── use_ticket_detail.ts
     ├── routes.ts
@@ -297,6 +298,72 @@ onMounted(() => {
 
 ---
 
+## Componente de apresentação (`Feature.vue` + `feature.ts`)
+
+Componentes em `presentation/components/` **sempre** em par com um arquivo TypeScript irmão na **mesma pasta**:
+
+```
+presentation/components/
+├── CreateTenantMarketing.vue
+└── create_tenant_marketing.ts    # exporta useCreateTenantMarketing()
+```
+
+| Arquivo | Responsabilidade |
+|---------|------------------|
+| `FeatureName.vue` | Template Quasar, estilos scoped, imports mínimos — chama `useFeatureName()` do `.ts` |
+| `feature_name.ts` | Estado reativo (`ref`/`computed`), i18n, mapeamento de dados para o template, handlers de UI **sem** HTTP |
+
+### Exemplo
+
+`create_tenant_marketing.ts`
+
+```ts
+import { computed } from 'vue';
+import logoHorizontal from '@horizon/assets/images/logo_horizontal.png';
+import { translate, translation } from '@horizon/i18n/presentation/translation';
+
+export function useCreateTenantMarketing() {
+  const headline = computed(() => {
+    void translation.currentLocale.value;
+    return translate('createAdvisory.marketing.headline');
+  });
+
+  return { logoHorizontal, headline };
+}
+```
+
+`CreateTenantMarketing.vue`
+
+```vue
+<template>
+  <section>
+    <img :src="logoHorizontal" alt="Horizon" />
+    <h1>{{ headline }}</h1>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { useCreateTenantMarketing } from '@horizon/tenant/presentation/components/create_tenant_marketing';
+
+const { logoHorizontal, headline } = useCreateTenantMarketing();
+</script>
+```
+
+### Regras componente
+
+| Regra | Detalhe |
+|-------|---------|
+| Nome da função | `use` + PascalCase do componente (`useCreateTenantMarketing`) |
+| Nome do arquivo TS | `snake_case` espelhando o componente (`create_tenant_marketing.ts`) |
+| `.vue` | **Sem** `computed`/`ref` de negócio — só delega ao `.ts` |
+| Use cases | Se o componente precisar de domínio, o `.ts` resolve via `container.resolve(UseCase)` (mesmas regras do composable de página) |
+| HTTP | **Proibido** no `.vue` e no `.ts` do componente — usar data source |
+| Tipos exportados | `export type XxxProps` no `.ts` quando reutilizável |
+
+> **Páginas** (`*Page.vue`) continuam usando composables em `presentation/composables/use_[fluxo].ts`. **Componentes** usam o par `.vue` + `.ts` na pasta `components/`.
+
+---
+
 ## Rotas
 
 `src/[feature]/presentation/routes.ts`
@@ -384,6 +451,7 @@ Stores de feature ficam em `src/stores/` ou `src/[feature]/presentation/stores/`
 - [ ] Métodos com 2+ parâmetros usam `*Props`
 - [ ] Sem `presentation/models/` — composable e página com Entity
 - [ ] Composable só com use cases via `container.resolve`
+- [ ] Componentes com par `Feature.vue` + `feature.ts` (`useFeatureName()` no `.ts`)
 - [ ] Página fina com `<script setup lang="ts">`
 - [ ] Rota com `meta` de auth definida
 - [ ] `register_[feature]_dependencies.ts` atualizado com novos use cases
@@ -400,9 +468,11 @@ Stores de feature ficam em `src/stores/` ou `src/[feature]/presentation/stores/`
 - Presentation sem models; usa Entity do domain
 - Entity em use case, repository e data source
 - Página fina; composable orquestra
+- Componente fino; par `.vue` + `.ts` irmão em `components/`
 - Documentar labels de UI em inglês quando forem chaves/i18n base
 
 ### MUST NOT
+- Lógica reativa (`ref`/`computed`/handlers) dentro de `.vue` de componente — usar `feature_name.ts`
 - HTTP em `.vue`, composable (exceto se for boot/core — não em feature)
 - Expor tipos JSON crus da API na UI
 - Injetar implementações de data no composable

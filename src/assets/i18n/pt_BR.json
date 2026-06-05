@@ -1,0 +1,131 @@
+{
+  "generalError": {
+    "title": "Ops! Algo deu errado e não podemos continuar...",
+    "unexpected": "Erro inesperado. Tente novamente."
+  },
+  "apiErrorResponse": {
+    "unknown": "Algo deu errado, tente novamente em alguns minutos ou contate o administrador.",
+    "tenant_create_failed": "Não foi possível cadastrar sua assessoria esportiva. Tente novamente.",
+    "tenant_email_already_exists": "Este e-mail já está em uso."
+  },
+  "auth": {
+    "signIn": {
+      "title": "Entrar",
+      "subtitle": "Página de login em construção.",
+      "createAdvisory": "Cadastrar assessoria esportiva"
+    }
+  },
+  "createAdvisory": {
+    "title": "Cadastre sua assessoria esportiva",
+    "subtitle": "Comece seu teste gratuito de 7 dias",
+    "submit": "Iniciar teste gratuito",
+    "ctaNote": "Sem cartão de crédito. Cancele quando quiser.",
+    "loginPrompt": "Já tem uma conta?",
+    "loginLink": "Entrar",
+    "fields": {
+      "companyName": "Nome da assessoria",
+      "companyNamePlaceholder": "ex.: Elite Assessoria",
+      "adminName": "Seu nome",
+      "adminNamePlaceholder": "ex.: João Silva",
+      "whatsapp": "WhatsApp",
+      "whatsappPlaceholder": "(11) 90000-0000",
+      "email": "E-mail",
+      "emailPlaceholder": "seu@email.com",
+      "password": "Senha",
+      "passwordPlaceholder": "Mínimo de 8 caracteres"
+    },
+    "validation": {
+      "required": "Campo obrigatório",
+      "email": "E-mail inválido",
+      "password": "Mínimo de 8 caracteres",
+      "whatsapp": "WhatsApp inválido"
+    },
+    "marketing": {
+      "badge": "PLATAFORMA DE ASSESSORIA",
+      "headline": "Sua assessoria esportiva,",
+      "headlineHighlight": "mais forte, conectada e orientada por dados.",
+      "subheadline": "Tudo o que você precisa para engajar atletas, gerenciar sua equipe e entregar resultados reais.",
+      "benefits": {
+        "community": {
+          "title": "Comunidade que conecta",
+          "description": "Crie grupos, incentive interações e engaje atletas todos os dias."
+        },
+        "analytics": {
+          "title": "Análise de performance",
+          "description": "Acompanhe métricas, evolução e resultados com dashboards inteligentes."
+        },
+        "management": {
+          "title": "Gestão completa de atletas",
+          "description": "Organize treinos, avaliações, comunicação e progresso em um só lugar."
+        }
+      },
+      "microbenefits": {
+        "trial": "7 dias grátis",
+        "noCard": "Sem cartão de crédito",
+        "setup": "Configure rápido"
+      }
+    }
+  },
+  "focusAssessment": {
+    "stepLabel": "Etapa 2 de 4",
+    "selectionTitle": "Selecione as modalidades da sua assessoria",
+    "selectionHint": "Você pode escolher uma ou mais opções.",
+    "submit": "Continuar",
+    "validation": {
+      "minimumSelection": "Selecione pelo menos uma modalidade para continuar."
+    },
+    "marketing": {
+      "headline": "Bem-vindo ao ",
+      "headlineHighlight": "Horizon 🚀",
+      "subheadline": "Estamos quase lá.",
+      "subheadlineDetail": "Conte para nós quais modalidades fazem parte da sua assessoria para personalizarmos sua experiência desde o primeiro acesso.",
+      "benefits": {
+        "community": {
+          "title": "Comunidade que gera resultados",
+          "description": "Crie desafios, grupos e rankings para manter seus alunos motivados e conectados à sua assessoria."
+        },
+        "analytics": {
+          "title": "Performance baseada em dados",
+          "description": "Acompanhe evolução, consistência e indicadores importantes para tomar decisões com mais confiança."
+        },
+        "management": {
+          "title": "Tudo em um só lugar",
+          "description": "Treinos, alunos, avaliações, comunicação e resultados organizados em uma única plataforma."
+        }
+      },
+      "footer": {
+        "title": "Experiência personalizada",
+        "description": "As modalidades selecionadas serão usadas para configurar automaticamente métricas, dashboards e recursos mais relevantes para sua assessoria.",
+        "items": {
+          "indicators": "Indicadores específicos para cada modalidade",
+          "dashboards": "Dashboards personalizados automaticamente",
+          "changeLater": "Você poderá alterar essas escolhas depois"
+        }
+      }
+    },
+    "modalities": {
+      "running": {
+        "title": "Corrida",
+        "description": "Planejamento, acompanhamento e evolução para corredores."
+      },
+      "triathlon": {
+        "title": "Triathlon",
+        "description": "Gestão integrada de corrida, ciclismo e natação."
+      },
+      "swimming": {
+        "title": "Natação",
+        "description": "Controle de treinos e evolução dos seus nadadores."
+      },
+      "cycling": {
+        "title": "Ciclismo",
+        "description": "Acompanhamento de desempenho para atletas de estrada e MTB."
+      }
+    }
+  },
+  "locale": {
+    "switchLabel": "Selecionar idioma",
+    "ptBr": "Português",
+    "enUs": "Inglês",
+    "esEs": "Espanhol"
+  }
+}

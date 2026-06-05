@@ -1,14 +1,18 @@
 <template>
   <q-page class="login-page flex flex-center">
     <div class="login-page__content text-center">
-      <h1 class="login-page__title">Sign in</h1>
-      <p class="login-page__subtitle">Login page under construction.</p>
+      <h1 class="login-page__title">{{ translate('auth.signIn.title') }}</h1>
+      <p class="login-page__subtitle">{{ translate('auth.signIn.subtitle') }}</p>
       <router-link :to="{ name: 'create-tenant' }" class="login-page__link">
-        Create tenant
+        {{ translate('auth.signIn.createAdvisory') }}
       </router-link>
     </div>
   </q-page>
 </template>
+
+<script setup lang="ts">
+import { translate } from '@horizon/i18n/presentation/translation';
+</script>
 
 <style scoped>
 .login-page {

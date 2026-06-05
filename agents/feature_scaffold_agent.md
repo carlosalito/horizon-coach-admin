@@ -60,6 +60,7 @@ src/[feature]/
 | Arquivos TS | `snake_case` |
 | Arquivos Vue (página) | `PascalCase` + sufixo `Page.vue` (ex.: `TicketListPage.vue`) |
 | Arquivos Vue (componente) | `PascalCase` + sufixo descritivo (ex.: `TicketForm.vue`) |
+| Par componente + lógica | `TicketForm.vue` + `ticket_form.ts` (mesma pasta `components/`) — função `useTicketForm()` no `.ts` |
 | Classes | `PascalCase` (ex.: `PaymentSubscriptionRepository`) |
 | Rota Vue Router | kebab-case (ex.: `/payment-subscriptions/:id`) |
 | 2+ parâmetros | Type `XxxProps` + argumento único nomeado (`feature_architecture_agent.md`) |

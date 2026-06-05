@@ -27,7 +27,8 @@ Não improvise arquitetura fora dos agents.
 | Camadas | `domain/`, `data/`, `presentation/` |
 | DI (Tsyringe) | `presentation/register_[feature]_dependencies.ts` — registra data source → repository → use cases; boot `src/boot/di.ts` chama `registerAppDependencies()` |
 | Página | `presentation/pages/` — componente fino; lógica de tela no composable |
-| Composable | `presentation/composables/` — orquestra use cases e estado reativo da tela |
+| Componente de feature | `presentation/components/` — par **`FeatureName.vue`** + **`feature_name.ts`** (mesma pasta); o `.vue` só template/estilo e importa `useFeatureName()` do `.ts` |
+| Composable (página) | `presentation/composables/` — orquestra use cases e estado reativo da tela |
 | Presentation | **Sem `models/`** — composable e template usam **`domain/entities`** diretamente |
 | Use case | `domain/use-cases/`, método **`call()`**, tipos **Entity** |
 | Repository / data | Contrato no domain; impl + HTTP em `data/` — **Entity** only; `*RepositoryImpl` usa `rethrowAsServiceError({ origin, error })`; data source lança `ServiceError` + `AppExceptions` (criar código na seção `// # [feature]` se faltar) |
@@ -201,6 +202,7 @@ Definir autenticação e App Check **antes** de implementar. Se o pedido **não*
 - Decompor o pedido e delegar por atividade (pode ser mais de um agente)
 - Respeitar feature layer em `src/[feature]/`
 - Parte “feature nova” → scaffold antes de domain/application/infrastructure
+- Componentes de feature: par `FeatureName.vue` + `feature_name.ts` na mesma pasta — lógica no `.ts`, template no `.vue`
 - Sem `presentation/models/`; composables e páginas usam `Entity` do domain
 - Use cases com `call()`, não `execute`
 - Rota nova ou alterada → definir `meta` de auth; se incerto, **perguntar** (ver **Segurança**)

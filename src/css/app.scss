@@ -1,1 +1,33 @@
-// app global css
+// Horizon typography
+// Titles → Space Grotesk | Body, forms → Inter
+
+:root {
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body,
+input,
+textarea,
+select,
+button,
+.q-field__native,
+.q-btn {
+  font-family: var(--font-body);
+}

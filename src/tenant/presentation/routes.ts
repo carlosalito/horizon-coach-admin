@@ -13,7 +13,7 @@ export const tenantRoutes: RouteRecordRaw[] = [
       {
         path: 'onboarding/focus',
         name: 'onboarding-focus',
-        component: () => import('@horizon/tenant/presentation/pages/OnboardingFocusPage.vue'),
+        component: () => import('@horizon/tenant/presentation/pages/FocusAssessmentPage.vue'),
       },
       {
         path: 'login',
