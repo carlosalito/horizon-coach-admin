@@ -181,10 +181,21 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
   --horizon-input-bg: #ffffff;
 
   min-height: 100vh;
+  min-height: 100dvh;
   background:
     radial-gradient(ellipse 70% 55% at 50% 45%, rgba(15, 143, 50, 0.12) 0%, transparent 65%),
     linear-gradient(160deg, #010504 0%, var(--horizon-bg-soft) 45%, #010504 100%);
   color: var(--horizon-text);
+}
+
+@media (min-width: 769px) {
+  .create-tenant-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
 }
 
 .create-tenant-page__container {
@@ -196,9 +207,12 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
   gap: 2.5rem;
   width: 100%;
   max-width: 1440px;
-  min-height: 100vh;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
   margin: 0 auto;
   padding: 2.5rem clamp(1.5rem, 4vw, 3rem);
+  box-sizing: border-box;
   overflow: hidden;
 }
 
@@ -282,17 +296,19 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
 }
 
 .create-tenant-page__form-title {
-  margin: 0 0 0.375rem;
+  margin: 0;
   text-align: center;
   font-size: 1.5rem;
   font-weight: 700;
+  line-height: 1.15;
   color: #111;
 }
 
 .create-tenant-page__form-subtitle {
-  margin: 0 0 2rem;
+  margin: 0.25rem 0 2rem;
   text-align: center;
   font-size: 0.9375rem;
+  line-height: 1.2;
   color: #6b7280;
 }
 
@@ -303,6 +319,7 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
 }
 
 .create-tenant-page__field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.375rem;
@@ -314,22 +331,62 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
   color: #374151;
 }
 
-.create-tenant-page__input :deep(.q-field__control) {
+.create-tenant-page__input :deep(.q-field__control),
+.create-tenant-page__input :deep(.q-field__marginal) {
+  height: 48px;
   min-height: 48px;
+}
+
+.create-tenant-page__input :deep(.q-field__control) {
   border-radius: 10px;
   background: var(--horizon-input-bg);
 }
 
-.create-tenant-page__input :deep(.q-field__control::before) {
+.create-tenant-page__input :deep(.q-field--outlined .q-field__control::before) {
   border-color: var(--horizon-input-border);
 }
 
-.create-tenant-page__input :deep(.q-field--focused .q-field__control::before) {
-  border-color: var(--horizon-green);
+.create-tenant-page__input :deep(.q-field--outlined .q-field__control::after) {
+  border-width: 1px;
+}
+
+.create-tenant-page__input :deep(.q-field--outlined.q-field--highlighted .q-field__control::before) {
+  border-color: transparent;
+}
+
+.create-tenant-page__input :deep(.q-field--outlined.q-field--highlighted .q-field__control::after) {
+  border-width: 1px;
+}
+
+.create-tenant-page__input :deep(.q-field--outlined.q-field--focused) {
+  color: var(--horizon-green);
+}
+
+.create-tenant-page__input :deep(.q-field--outlined.q-field--error) {
+  color: var(--q-negative);
 }
 
 .create-tenant-page__input :deep(.q-field__prepend) {
   color: #9ca3af;
+}
+
+.create-tenant-page__input :deep(.q-field) {
+  padding-bottom: 0;
+}
+
+.create-tenant-page__input :deep(.q-field__bottom) {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  min-height: 0;
+  padding: 0;
+  transform: none !important;
+}
+
+.create-tenant-page__input :deep(.q-field__messages) {
+  line-height: 1.2;
+  font-size: 0.6875rem;
 }
 
 .create-tenant-page__cta {
@@ -387,10 +444,17 @@ const { formRef, form, loading, showPassword, rules, onWhatsappInput, submit } =
 }
 
 @media (max-width: 768px) {
+  .create-tenant-page {
+    height: auto;
+    overflow: visible;
+  }
+
   .create-tenant-page__container {
     display: flex;
     flex-direction: column;
+    flex: none;
     max-width: none;
+    height: auto;
     min-height: auto;
     gap: 0;
     padding: 0;
