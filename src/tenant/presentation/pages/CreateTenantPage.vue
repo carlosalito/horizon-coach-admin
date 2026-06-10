@@ -27,7 +27,7 @@
               v-model="form.companyName"
               :label="translate('createAdvisory.fields.companyName')"
               :placeholder="translate('createAdvisory.fields.companyNamePlaceholder')"
-              icon="business"
+              icon="building"
               :rules="[rules.required]"
             />
 
@@ -45,7 +45,7 @@
               v-model="form.whatsapp"
               :label="translate('createAdvisory.fields.whatsapp')"
               :placeholder="translate('createAdvisory.fields.whatsappPlaceholder')"
-              icon="phone"
+              icon="whatsapp"
               maxlength="15"
               :rules="[rules.required, rules.whatsapp]"
               @update:model-value="onWhatsappInput"
@@ -68,24 +68,21 @@
               password-toggle
               :label="translate('createAdvisory.fields.password')"
               :placeholder="translate('createAdvisory.fields.passwordPlaceholder')"
-              icon="lock"
+              icon="lock-key"
               :rules="[rules.required, rules.password]"
             />
 
-            <q-btn
+            <HorizonButton
               type="submit"
-              unelevated
-              no-caps
               class="create-tenant-page__cta"
+              :label="translate('createAdvisory.submit')"
+              icon="rocket"
               :loading="loading"
               :disable="loading"
-            >
-              {{ translate('createAdvisory.submit') }}
-              <q-icon name="arrow_forward" class="q-ml-sm" />
-            </q-btn>
+            />
 
             <p class="create-tenant-page__cta-note">
-              <q-icon name="lock" size="14px" class="q-mr-xs" />
+              <HorizonIcon name="lock-key" size="14px" />
               {{ translate('createAdvisory.ctaNote') }}
             </p>
           </q-form>
@@ -107,6 +104,8 @@
 import createTenantBg from '@horizon/assets/images/create_tenant_bg.png';
 import logoMini from '@horizon/assets/images/logo_mini.png';
 import { translate } from '@horizon/i18n/presentation/translation';
+import HorizonButton from '@horizon/shared/components/button/HorizonButton.vue';
+import HorizonIcon from '@horizon/shared/components/icon/HorizonIcon.vue';
 import HorizonInput from '@horizon/shared/components/input/HorizonInput.vue';
 import CreateTenantMarketing from '@horizon/tenant/presentation/components/CreateTenantMarketing.vue';
 import { useCreateTenant } from '@horizon/tenant/presentation/composables/use_create_tenant';
@@ -262,25 +261,17 @@ const { formRef, form, loading, rules, onWhatsappInput, submit } = useCreateTena
   gap: 1rem;
 }
 
-.create-tenant-page__cta {
+:deep(.create-tenant-page__cta) {
   width: 100%;
   margin-top: 0.5rem;
-  min-height: 52px;
-  border-radius: 12px;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  background: var(--horizon-green) !important;
-  color: #fff !important;
-  letter-spacing: 0.01em;
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.create-tenant-page__cta:hover:not(:disabled) {
-  background: var(--horizon-green-dark) !important;
 }
 
 .create-tenant-page__cta-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 100%;
   margin: 0.75rem 0 0;
   text-align: center;
   font-family: var(--font-body);

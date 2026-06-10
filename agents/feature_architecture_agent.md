@@ -89,7 +89,7 @@ src/[feature]/
 │   └── use-cases/
 │       └── [action]_use_case.ts         # classe pura, método call()
 ├── data/
-│   ├── data-sources/
+│   ├── data_sources/
 │   │   ├── [feature]_data_source.ts     # abstract
 │   │   └── [feature]_data_source_impl.ts
 │   └── repositories/
@@ -185,7 +185,7 @@ Se o pedido **viola** a arquitetura, **não implemente**. Responda com:
 | Pedido | Ação |
 |--------|------|
 | Criar feature em `src/domain/entities` global | Recusar; usar `src/[feature]/domain/entities/` |
-| `fetch`/`axios` em página ou componente | Recusar; ficar em `data/data-sources/` |
+| `fetch`/`axios` em página ou componente | Recusar; ficar em `data/data_sources/` |
 | Lógica reativa (`computed`/`ref`) dentro de `.vue` de componente | Recusar; extrair para `feature_name.ts` irmão |
 | Composable injetando `FeatureRepositoryImpl` | Recusar; usar `container.resolve(UseCase)` |
 | Lógica de negócio pesada só no composable | Redirecionar regra para **Entity** |
@@ -208,8 +208,8 @@ Por feature (`presentation/register_[feature]_dependencies.ts`):
 
 ```ts
 import { container } from '@horizon/core/di/container';
-import { featureDataSourceToken } from '@horizon/feature/data/data-sources/feature_data_source';
-import { FeatureDataSourceImpl } from '@horizon/feature/data/data-sources/feature_data_source_impl';
+import { featureDataSourceToken } from '@horizon/feature/data/data_sources/feature_data_source';
+import { FeatureDataSourceImpl } from '@horizon/feature/data/data_sources/feature_data_source_impl';
 import { FeatureRepositoryImpl } from '@horizon/feature/data/repositories/feature_repository_impl';
 import { featureRepositoryToken } from '@horizon/feature/domain/repositories/feature_repository';
 import { FindFeatureByIdUseCase } from '@horizon/feature/domain/use-cases/find_feature_by_id_use_case';

@@ -1,7 +1,7 @@
 import { ApiClient } from '@horizon/core/api/api_client';
 import { AppExceptions } from '@horizon/core/domain/entities/error/app_exceptions';
 import { ServiceError } from '@horizon/core/domain/entities/error/service_error';
-import { TenantDataSource } from '@horizon/tenant/data/data-sources/tenant_data_source';
+import { TenantDataSource } from '@horizon/tenant/data/data_sources/tenant_data_source';
 import { TenantEntity } from '@horizon/tenant/domain/entities/tenant_entity';
 import { inject, injectable } from 'tsyringe';
 

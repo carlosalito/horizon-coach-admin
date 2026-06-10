@@ -16,6 +16,11 @@ export const tenantRoutes: RouteRecordRaw[] = [
         component: () => import('@horizon/tenant/presentation/pages/FocusAssessmentPage.vue'),
       },
       {
+        path: 'onboarding/invite',
+        name: 'onboarding-invite',
+        component: () => import('@horizon/tenant/presentation/pages/InviteFirstAthletePage.vue'),
+      },
+      {
         path: 'login',
         name: 'login',
         component: () => import('pages/auth/LoginPage.vue'),

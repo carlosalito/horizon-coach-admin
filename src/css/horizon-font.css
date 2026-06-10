@@ -1,0 +1,22 @@
+@font-face {
+    font-family: "horizon";
+    src: url("../assets/fonts/horizon/horizon.woff2") format("woff2"),
+        url("../assets/fonts/horizon/horizon.woff") format("woff"),
+        url("../assets/fonts/horizon/horizon.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+.icon {
+    /* Use !important to prevent extensions from overriding this font. */
+    font-family: "horizon" !important;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+
+    /* Better Font Rendering =========== */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

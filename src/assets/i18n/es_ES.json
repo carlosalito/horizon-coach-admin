@@ -6,7 +6,8 @@
   "apiErrorResponse": {
     "unknown": "Algo salió mal, inténtalo de nuevo en unos minutos o contacta al administrador.",
     "tenant_create_failed": "No se pudo crear tu asesoría deportiva. Inténtalo de nuevo.",
-    "tenant_email_already_exists": "Este correo electrónico ya está en uso."
+    "tenant_email_already_exists": "Este correo electrónico ya está en uso.",
+    "dashboard_load_failed": "No se pudo cargar el panel. Inténtalo de nuevo."
   },
   "auth": {
     "signIn": {
@@ -14,6 +15,26 @@
       "subtitle": "Página de inicio de sesión en construcción.",
       "createAdvisory": "Crear asesoría deportiva"
     }
+  },
+  "navigation": {
+    "sidebar": {
+      "toggle": "Abrir menú"
+    },
+    "menu": {
+      "dashboard": "Dashboard",
+      "workouts": "Entrenamientos",
+      "workoutsLibrary": "Biblioteca"
+    },
+    "userMenu": {
+      "profile": "Mi Perfil",
+      "settings": "Configuración",
+      "language": "Idioma",
+      "logout": "Salir",
+      "planTrial": "Plan Trial"
+    }
+  },
+  "dashboard": {
+    "welcome": "Bienvenido de nuevo, {name}"
   },
   "createAdvisory": {
     "title": "Crea tu asesoría deportiva",
@@ -122,10 +143,74 @@
       }
     }
   },
+  "inviteFirstAthlete": {
+    "stepLabel": "Paso 3 de 4",
+    "formTitle": "Invita a tu primer atleta",
+    "formDescription": "Completa los datos a continuación y elige cómo deseas enviar la invitación.",
+    "submit": "Enviar invitación",
+    "skip": "Omitir por ahora",
+    "fields": {
+      "athleteName": "Nombre del atleta",
+      "athleteNamePlaceholder": "ej.: María Silva",
+      "email": "Correo electrónico",
+      "emailPlaceholder": "atleta@email.com",
+      "phone": "Teléfono (WhatsApp)",
+      "phonePlaceholder": "(11) 90000-0000",
+      "modality": "Modalidad",
+      "customMessage": "Mensaje personalizado",
+      "customMessagePlaceholder": "Mensaje que aparecerá en la invitación (ej.: ¡Bienvenido a nuestra asesoría!)"
+    },
+    "delivery": {
+      "title": "Forma de envío",
+      "whatsapp": {
+        "title": "Enviar por WhatsApp",
+        "description": "Más rápido y recomendado"
+      },
+      "email": {
+        "title": "Correo electrónico",
+        "description": "Invitación formal por correo."
+      }
+    },
+    "validation": {
+      "required": "Campo obligatorio",
+      "email": "Correo electrónico inválido",
+      "whatsapp": "WhatsApp inválido"
+    },
+    "marketing": {
+      "headline": "Invita a tu primer atleta",
+      "subheadline": "Empecemos trayendo a tu primer atleta a la plataforma.",
+      "benefits": {
+        "communication": {
+          "title": "Comunicación simplificada",
+          "description": "Invita a tus atletas en pocos segundos utilizando los canales que ya usan a diario."
+        },
+        "engagement": {
+          "title": "Compromiso desde el primer día",
+          "description": "Tu atleta tendrá acceso a la comunidad, entrenamientos y seguimiento de rendimiento."
+        },
+        "quickStart": {
+          "title": "Empieza rápidamente",
+          "description": "No necesitas configurar todo ahora. Invita a un atleta y haz crecer tu asesoría poco a poco."
+        }
+      },
+      "firstSteps": {
+        "title": "Primeros pasos",
+        "items": {
+          "invite": "Invita a tu primer atleta",
+          "workout": "Crea tu primer entrenamiento",
+          "dashboards": "Explora los paneles de rendimiento"
+        }
+      }
+    }
+  },
+  "common": {
+    "optional": "(opcional)",
+    "selectPlaceholder": "Seleccione..."
+  },
   "locale": {
     "switchLabel": "Seleccionar idioma",
-    "ptBr": "Portugués",
-    "enUs": "Inglés",
+    "ptBr": "Português",
+    "enUs": "English",
     "esEs": "Español"
   }
 }

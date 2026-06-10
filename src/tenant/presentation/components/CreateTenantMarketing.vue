@@ -32,7 +32,7 @@
           class="create-tenant-marketing__benefit"
         >
           <div class="create-tenant-marketing__benefit-icon">
-            <q-icon :name="benefit.icon" size="22px" />
+            <HorizonIcon :name="benefit.icon" size="22px" />
           </div>
           <div class="create-tenant-marketing__benefit-text">
             <strong>{{ benefit.title }}</strong>
@@ -42,16 +42,19 @@
       </ul>
 
       <footer class="create-tenant-marketing__microbenefits">
-        <span v-for="(item, index) in microbenefits" :key="item">
-          <q-icon name="check_circle" size="16px" class="q-mr-xs" />
-          {{ item }}
+        <template v-for="(item, index) in microbenefits" :key="item.text">
           <span
-            v-if="index < microbenefits.length - 1"
-            class="create-tenant-marketing__microbenefits-sep"
-          >
-            |
+            v-if="index > 0"
+            class="create-tenant-marketing__microbenefit-divider"
+            aria-hidden="true"
+          />
+          <span class="create-tenant-marketing__microbenefit">
+            <span class="create-tenant-marketing__microbenefit-icon">
+              <HorizonIcon :name="item.icon" size="16px" />
+            </span>
+            {{ item.text }}
           </span>
-        </span>
+        </template>
       </footer>
     </div>
   </section>
@@ -59,6 +62,7 @@
 
 <script setup lang="ts">
 import LocaleSwitcher from '@horizon/i18n/presentation/components/LocaleSwitcher.vue';
+import HorizonIcon from '@horizon/shared/components/icon/HorizonIcon.vue';
 import { useCreateTenantMarketing } from '@horizon/tenant/presentation/components/create_tenant_marketing';
 
 const {
@@ -196,18 +200,40 @@ const {
 }
 
 .create-tenant-marketing__microbenefits {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: max-content 1.5rem max-content 1.5rem max-content;
   align-items: center;
-  gap: 0.5rem 0.25rem;
+  width: max-content;
+  max-width: 100%;
   font-family: var(--font-body);
   font-size: 0.8125rem;
   color: var(--horizon-text-muted);
 }
 
-.create-tenant-marketing__microbenefits-sep {
-  margin: 0 0.5rem;
-  opacity: 0.4;
+.create-tenant-marketing__microbenefit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.create-tenant-marketing__microbenefit-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  line-height: 1;
+}
+
+.create-tenant-marketing__microbenefit-divider {
+  display: block;
+  width: 1px;
+  height: 0.875rem;
+  margin-inline: auto;
+  background: rgba(255, 255, 255, 0.4);
 }
 
 @media (min-width: 769px) and (max-height: 900px) {
@@ -270,13 +296,7 @@ const {
   }
 
   .create-tenant-marketing__microbenefits {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.375rem;
-  }
-
-  .create-tenant-marketing__microbenefits-sep {
-    display: none;
+    margin-inline: auto;
   }
 }
 </style>

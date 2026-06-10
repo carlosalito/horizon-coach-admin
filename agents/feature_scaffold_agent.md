@@ -19,7 +19,7 @@ Antes de criar arquivos, verificar se já existem:
 
 - `src/[feature]/presentation/register_[feature]_dependencies.ts`
 - `src/[feature]/domain/repositories/[feature]_repository.ts`
-- `src/[feature]/data/data-sources/[feature]_data_source.ts`
+- `src/[feature]/data/data_sources/[feature]_data_source.ts`
 - `src/[feature]/data/repositories/[feature]_repository_impl.ts`
 - `src/[feature]/presentation/routes.ts`
 
@@ -37,7 +37,7 @@ src/[feature]/
 │   │   └── [feature]_repository.ts
 │   └── use-cases/                   # vazio até pedido de fluxo
 ├── data/
-│   ├── data-sources/
+│   ├── data_sources/
 │   │   ├── [feature]_data_source.ts
 │   │   └── [feature]_data_source_impl.ts
 │   └── repositories/
@@ -79,7 +79,7 @@ export abstract class FeatureRepository {}
 
 ### 4.2 Data Source (abstract)
 
-`src/[feature]/data/data-sources/[feature]_data_source.ts`
+`src/[feature]/data/data_sources/[feature]_data_source.ts`
 
 ```ts
 export abstract class FeatureDataSource {}
@@ -87,11 +87,11 @@ export abstract class FeatureDataSource {}
 
 ### 4.3 Data Source (impl)
 
-`src/[feature]/data/data-sources/[feature]_data_source_impl.ts`
+`src/[feature]/data/data_sources/[feature]_data_source_impl.ts`
 
 ```ts
 import type { ApiClient } from '@horizon/core/api/api_client';
-import { FeatureDataSource } from '@horizon/[feature]/data/data-sources/[feature]_data_source';
+import { FeatureDataSource } from '@horizon/[feature]/data/data_sources/[feature]_data_source';
 
 export class FeatureDataSourceImpl extends FeatureDataSource {
   constructor(private readonly api: ApiClient) {
@@ -110,7 +110,7 @@ Esqueleto vazio no scaffold. **Ao implementar métodos** (ver `feature_infrastru
 
 ```ts
 import { FeatureRepository } from '@horizon/[feature]/domain/repositories/[feature]_repository';
-import { FeatureDataSource } from '@horizon/[feature]/data/data-sources/[feature]_data_source';
+import { FeatureDataSource } from '@horizon/[feature]/data/data_sources/[feature]_data_source';
 
 export class FeatureRepositoryImpl extends FeatureRepository {
   constructor(private readonly dataSource: FeatureDataSource) {
@@ -129,8 +129,8 @@ Substitui o Nest `Module` — registra contratos abstratos → implementações 
 import { container } from '@horizon/core/di/container';
 import {
   featureDataSourceToken,
-} from '@horizon/[feature]/data/data-sources/[feature]_data_source';
-import { FeatureDataSourceImpl } from '@horizon/[feature]/data/data-sources/[feature]_data_source_impl';
+} from '@horizon/[feature]/data/data_sources/[feature]_data_source';
+import { FeatureDataSourceImpl } from '@horizon/[feature]/data/data_sources/[feature]_data_source_impl';
 import { FeatureRepositoryImpl } from '@horizon/[feature]/data/repositories/[feature]_repository_impl';
 import { featureRepositoryToken } from '@horizon/[feature]/domain/repositories/[feature]_repository';
 

@@ -34,6 +34,10 @@ const props = withDefaults(defineProps<LocaleSwitcherProps>(), {
   variant: 'dark',
 });
 
+const emit = defineEmits<{
+  localeChanged: [locale: AppLocale];
+}>();
+
 const { options, changeLocale, isActive, translate } = useLocale();
 const loading = ref<AppLocale | null>(null);
 
@@ -42,6 +46,7 @@ async function onSelect(locale: AppLocale) {
 
   try {
     await changeLocale(locale);
+    emit('localeChanged', locale);
   } finally {
     loading.value = null;
   }

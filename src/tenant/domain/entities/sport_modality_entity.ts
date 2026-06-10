@@ -28,10 +28,10 @@ export class SportModalityEntity extends BaseEntity {
 
   static availableModalities(): SportModalityEntity[] {
     return [
-      new SportModalityEntity({ slug: SportModalitySlug.running, icon: 'directions_run' }),
-      new SportModalityEntity({ slug: SportModalitySlug.triathlon, icon: 'emoji_events' }),
-      new SportModalityEntity({ slug: SportModalitySlug.swimming, icon: 'pool' }),
-      new SportModalityEntity({ slug: SportModalitySlug.cycling, icon: 'directions_bike' }),
+      new SportModalityEntity({ slug: SportModalitySlug.running, icon: 'run' }),
+      new SportModalityEntity({ slug: SportModalitySlug.triathlon, icon: 'trophy' }),
+      new SportModalityEntity({ slug: SportModalitySlug.swimming, icon: 'swim' }),
+      new SportModalityEntity({ slug: SportModalitySlug.cycling, icon: 'bike' }),
     ];
   }
 }

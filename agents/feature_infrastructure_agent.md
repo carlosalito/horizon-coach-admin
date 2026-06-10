@@ -21,7 +21,7 @@ Tudo sob `src/[feature]/`.
 ```
 src/[feature]/
 ├── data/
-│   ├── data-sources/
+│   ├── data_sources/
 │   │   ├── [feature]_data_source.ts
 │   │   └── [feature]_data_source_impl.ts
 │   └── repositories/
@@ -44,7 +44,7 @@ src/[feature]/
 
 ### Contrato (abstract)
 
-`src/[feature]/data/data-sources/[feature]_data_source.ts`
+`src/[feature]/data/data_sources/[feature]_data_source.ts`
 
 ```ts
 import { TicketEntity } from '@horizon/ticket/domain/entities/ticket_entity';
@@ -56,13 +56,13 @@ export abstract class TicketDataSource {
 
 ### Implementação
 
-`src/[feature]/data/data-sources/[feature]_data_source_impl.ts`
+`src/[feature]/data/data_sources/[feature]_data_source_impl.ts`
 
 ```ts
 import type { ApiClient } from '@horizon/core/api/api_client';
 import { AppExceptions } from '@horizon/core/domain/entities/error/app_exceptions';
 import { ServiceError } from '@horizon/core/domain/entities/error/service_error';
-import { TicketDataSource } from '@horizon/ticket/data/data-sources/ticket_data_source';
+import { TicketDataSource } from '@horizon/ticket/data/data_sources/ticket_data_source';
 import { TicketEntity } from '@horizon/ticket/domain/entities/ticket_entity';
 
 export class TicketDataSourceImpl extends TicketDataSource {
@@ -160,7 +160,7 @@ Todo método público do `*RepositoryImpl` **delega** ao data source dentro de `
 ```ts
 import { rethrowAsServiceError } from '@horizon/core/domain/entities/error/rethrow_as_service_error';
 import { TicketRepository } from '@horizon/ticket/domain/repositories/ticket_repository';
-import { TicketDataSource } from '@horizon/ticket/data/data-sources/ticket_data_source';
+import { TicketDataSource } from '@horizon/ticket/data/data_sources/ticket_data_source';
 import { TicketEntity } from '@horizon/ticket/domain/entities/ticket_entity';
 
 const TICKET_ERROR_ORIGIN = 'ticket_error';
@@ -190,7 +190,7 @@ export class TicketRepositoryImpl extends TicketRepository {
 |------|---------|
 | `presentation/composables/` | ✅ `ref<Entity>`; chama use case com Entity |
 | `presentation/pages/`, `components/` | ✅ binding Quasar (`v-model`) nos campos da Entity |
-| `data/data-sources/*_impl.ts` | ✅ envia campos da Entity à API; `Entity.fromJson` na resposta |
+| `data/data_sources/*_impl.ts` | ✅ envia campos da Entity à API; `Entity.fromJson` na resposta |
 | `domain/use-cases/` | ✅ só **Entity** em `call` |
 | `presentation/models/` | ❌ **proibido** |
 
@@ -461,7 +461,7 @@ Stores de feature ficam em `src/stores/` ou `src/[feature]/presentation/stores/`
 ## MUST / MUST NOT
 
 ### MUST
-- Isolar HTTP em data-sources via `ApiClient` de `core`
+- Isolar HTTP em data_sources via `ApiClient` de `core`
 - Mapear JSON da API → Entity
 - Erros conhecidos: `AppExceptions` + `ServiceError`
 - Todo método de `*RepositoryImpl` usar `rethrowAsServiceError`

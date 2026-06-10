@@ -6,7 +6,8 @@
   "apiErrorResponse": {
     "unknown": "Something went wrong, please try again in a few minutes or contact the administrator.",
     "tenant_create_failed": "Could not create your sports coaching consultancy. Please try again.",
-    "tenant_email_already_exists": "This email is already in use."
+    "tenant_email_already_exists": "This email is already in use.",
+    "dashboard_load_failed": "Could not load the dashboard. Please try again."
   },
   "auth": {
     "signIn": {
@@ -14,6 +15,26 @@
       "subtitle": "Login page under construction.",
       "createAdvisory": "Create sports coaching consultancy"
     }
+  },
+  "navigation": {
+    "sidebar": {
+      "toggle": "Open menu"
+    },
+    "menu": {
+      "dashboard": "Dashboard",
+      "workouts": "Workouts",
+      "workoutsLibrary": "Library"
+    },
+    "userMenu": {
+      "profile": "My Profile",
+      "settings": "Settings",
+      "language": "Language",
+      "logout": "Sign out",
+      "planTrial": "Trial Plan"
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome back, {name}"
   },
   "createAdvisory": {
     "title": "Create your sports consultancy",
@@ -122,10 +143,74 @@
       }
     }
   },
+  "inviteFirstAthlete": {
+    "stepLabel": "Step 3 of 4",
+    "formTitle": "Invite your first athlete",
+    "formDescription": "Fill in the details below and choose how you want to send the invite.",
+    "submit": "Send invite",
+    "skip": "Skip for now",
+    "fields": {
+      "athleteName": "Athlete name",
+      "athleteNamePlaceholder": "e.g. Maria Silva",
+      "email": "Email",
+      "emailPlaceholder": "athlete@email.com",
+      "phone": "Phone (WhatsApp)",
+      "phonePlaceholder": "(11) 90000-0000",
+      "modality": "Sport",
+      "customMessage": "Custom message",
+      "customMessagePlaceholder": "Message that will appear in the invite (e.g. Welcome to our consultancy!)"
+    },
+    "delivery": {
+      "title": "Delivery method",
+      "whatsapp": {
+        "title": "Send via WhatsApp",
+        "description": "Faster and recommended"
+      },
+      "email": {
+        "title": "Email",
+        "description": "Formal invite by email."
+      }
+    },
+    "validation": {
+      "required": "Required field",
+      "email": "Invalid email",
+      "whatsapp": "Invalid WhatsApp number"
+    },
+    "marketing": {
+      "headline": "Invite your first athlete",
+      "subheadline": "Let's start by bringing your first athlete onto the platform.",
+      "benefits": {
+        "communication": {
+          "title": "Simplified communication",
+          "description": "Invite your athletes in seconds using the channels they already use every day."
+        },
+        "engagement": {
+          "title": "Engagement from day one",
+          "description": "Your athlete will get access to the community, training, and performance tracking."
+        },
+        "quickStart": {
+          "title": "Get started quickly",
+          "description": "You don't need to set everything up now. Invite an athlete and grow your consultancy step by step."
+        }
+      },
+      "firstSteps": {
+        "title": "First steps",
+        "items": {
+          "invite": "Invite your first athlete",
+          "workout": "Create your first workout",
+          "dashboards": "Explore performance dashboards"
+        }
+      }
+    }
+  },
+  "common": {
+    "optional": "(optional)",
+    "selectPlaceholder": "Select..."
+  },
   "locale": {
     "switchLabel": "Select language",
-    "ptBr": "Portuguese",
+    "ptBr": "Português",
     "enUs": "English",
-    "esEs": "Spanish"
+    "esEs": "Español"
   }
 }

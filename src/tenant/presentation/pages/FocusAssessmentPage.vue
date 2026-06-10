@@ -27,7 +27,7 @@
             </div>
 
             <div class="focus-assessment-page__sports">
-              <HorizonSportSelector
+              <HorizonSelectButton
                 v-for="modality in modalities"
                 :key="modality.slug"
                 :title="modality.title"
@@ -47,17 +47,14 @@
               {{ translate('focusAssessment.validation.minimumSelection') }}
             </p>
 
-            <q-btn
-              unelevated
-              no-caps
+            <HorizonButton
               class="focus-assessment-page__cta"
+              :label="translate('focusAssessment.submit')"
+              icon="send"
               :loading="loading"
               :disable="loading"
               @click="submit"
-            >
-              {{ translate('focusAssessment.submit') }}
-              <q-icon name="arrow_forward" class="q-ml-sm" />
-            </q-btn>
+            />
           </div>
         </div>
       </section>
@@ -70,7 +67,8 @@
 <script setup lang="ts">
 import createTenantBg from '@horizon/assets/images/create_tenant_bg.png';
 import { translate } from '@horizon/i18n/presentation/translation';
-import HorizonSportSelector from '@horizon/shared/components/sport/HorizonSportSelector.vue';
+import HorizonButton from '@horizon/shared/components/button/HorizonButton.vue';
+import HorizonSelectButton from '@horizon/shared/components/select_button/HorizonSelectButton.vue';
 import FocusAssessmentMarketing from '@horizon/tenant/presentation/components/FocusAssessmentMarketing.vue';
 import FocusAssessmentPersonalizationFooter from '@horizon/tenant/presentation/components/FocusAssessmentPersonalizationFooter.vue';
 import { useFocusAssessment } from '@horizon/tenant/presentation/composables/use_focus_assessment';
@@ -271,23 +269,10 @@ const {
   color: #dc2626;
 }
 
-.focus-assessment-page__cta {
+:deep(.focus-assessment-page__cta) {
   display: block;
   width: 50%;
   margin: 1rem 0 0 auto;
-  min-height: 52px;
-  border-radius: 12px;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  background: var(--horizon-green) !important;
-  color: #fff !important;
-  letter-spacing: 0.01em;
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.focus-assessment-page__cta:hover:not(:disabled) {
-  background: var(--horizon-green-dark) !important;
 }
 
 @media (max-width: 1024px) {
@@ -353,7 +338,7 @@ const {
     grid-template-columns: 1fr;
   }
 
-  .focus-assessment-page__cta {
+  :deep(.focus-assessment-page__cta) {
     width: 100%;
   }
 }

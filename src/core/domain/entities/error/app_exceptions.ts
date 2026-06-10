@@ -3,5 +3,6 @@ export enum AppExceptions {
 
   // # tenant
   tenantCreateFailed = 'tenant_create_failed',
-  tenantEmailAlreadyExists = 'tenant_email_already_exists',
+  // # dashboard
+  dashboardLoadFailed = 'dashboard_load_failed',
 }

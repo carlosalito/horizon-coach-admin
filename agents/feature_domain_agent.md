@@ -185,7 +185,7 @@ export abstract class TicketRepository {
 
 | Item | Camada correta |
 |------|----------------|
-| `ApiClient`, `fetch`, `axios` | `data/data-sources/` |
+| `ApiClient`, `fetch`, `axios` | `data/data_sources/` |
 | `ref`, `computed`, composables | `presentation/composables/` |
 | Páginas `.vue`, componentes Quasar | `presentation/pages/`, `presentation/components/` |
 | Implementação de repository | `data/repositories/` |

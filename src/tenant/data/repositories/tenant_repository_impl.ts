@@ -2,7 +2,7 @@ import { rethrowAsServiceError } from '@horizon/core/domain/entities/error/rethr
 import {
   tenantDataSourceToken,
   type TenantDataSource,
-} from '@horizon/tenant/data/data-sources/tenant_data_source';
+} from '@horizon/tenant/data/data_sources/tenant_data_source';
 import type { TenantEntity } from '@horizon/tenant/domain/entities/tenant_entity';
 import { TenantRepository } from '@horizon/tenant/domain/repositories/tenant_repository';
 import { inject, injectable } from 'tsyringe';

@@ -6,7 +6,8 @@
   "apiErrorResponse": {
     "unknown": "Algo deu errado, tente novamente em alguns minutos ou contate o administrador.",
     "tenant_create_failed": "Não foi possível cadastrar sua assessoria esportiva. Tente novamente.",
-    "tenant_email_already_exists": "Este e-mail já está em uso."
+    "tenant_email_already_exists": "Este e-mail já está em uso.",
+    "dashboard_load_failed": "Não foi possível carregar o dashboard. Tente novamente."
   },
   "auth": {
     "signIn": {
@@ -14,6 +15,26 @@
       "subtitle": "Página de login em construção.",
       "createAdvisory": "Cadastrar assessoria esportiva"
     }
+  },
+  "navigation": {
+    "sidebar": {
+      "toggle": "Abrir menu"
+    },
+    "menu": {
+      "dashboard": "Dashboard",
+      "workouts": "Treinos",
+      "workoutsLibrary": "Biblioteca"
+    },
+    "userMenu": {
+      "profile": "Meu Perfil",
+      "settings": "Configurações",
+      "language": "Idioma",
+      "logout": "Sair",
+      "planTrial": "Plano Trial"
+    }
+  },
+  "dashboard": {
+    "welcome": "Bem-vindo de volta, {name}"
   },
   "createAdvisory": {
     "title": "Cadastre sua assessoria esportiva",
@@ -122,10 +143,74 @@
       }
     }
   },
+  "inviteFirstAthlete": {
+    "stepLabel": "Etapa 3 de 4",
+    "formTitle": "Convide seu primeiro atleta",
+    "formDescription": "Preencha os dados abaixo e escolha como deseja enviar o convite.",
+    "submit": "Enviar convite",
+    "skip": "Pular por enquanto",
+    "fields": {
+      "athleteName": "Nome do atleta",
+      "athleteNamePlaceholder": "ex.: Maria Silva",
+      "email": "E-mail",
+      "emailPlaceholder": "atleta@email.com",
+      "phone": "Telefone (WhatsApp)",
+      "phonePlaceholder": "(11) 90000-0000",
+      "modality": "Modalidade",
+      "customMessage": "Mensagem personalizada",
+      "customMessagePlaceholder": "Mensagem que aparecerá no convite (Ex.: Bem-vindo a nossa assessoria!)"
+    },
+    "delivery": {
+      "title": "Forma de envio",
+      "whatsapp": {
+        "title": "Enviar por WhatsApp",
+        "description": "Mais rápido e recomendado"
+      },
+      "email": {
+        "title": "E-mail",
+        "description": "Convite formal por e-mail."
+      }
+    },
+    "validation": {
+      "required": "Campo obrigatório",
+      "email": "E-mail inválido",
+      "whatsapp": "WhatsApp inválido"
+    },
+    "marketing": {
+      "headline": "Convide seu primeiro atleta",
+      "subheadline": "Vamos começar trazendo seu primeiro atleta para dentro da plataforma.",
+      "benefits": {
+        "communication": {
+          "title": "Comunicação simplificada",
+          "description": "Convide seus atletas em poucos segundos utilizando os canais que eles já usam diariamente."
+        },
+        "engagement": {
+          "title": "Engajamento desde o primeiro dia",
+          "description": "Seu atleta terá acesso à comunidade, treinos e acompanhamento de performance."
+        },
+        "quickStart": {
+          "title": "Comece rapidamente",
+          "description": "Você não precisa configurar tudo agora. Convide um atleta e evolua sua assessoria aos poucos."
+        }
+      },
+      "firstSteps": {
+        "title": "Primeiros passos",
+        "items": {
+          "invite": "Convide seu primeiro atleta",
+          "workout": "Crie seu primeiro treino",
+          "dashboards": "Explore os dashboards de performance"
+        }
+      }
+    }
+  },
+  "common": {
+    "optional": "(opcional)",
+    "selectPlaceholder": "Selecione..."
+  },
   "locale": {
     "switchLabel": "Selecionar idioma",
     "ptBr": "Português",
-    "enUs": "Inglês",
-    "esEs": "Espanhol"
+    "enUs": "English",
+    "esEs": "Español"
   }
 }

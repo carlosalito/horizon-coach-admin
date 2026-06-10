@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import { translate, translation } from '@horizon/i18n/presentation/translation';
 import { SportModalityEntity } from '@horizon/tenant/domain/entities/sport_modality_entity';
 import type { SportModalitySlug } from '@horizon/tenant/domain/entities/sport_modality_entity';
@@ -11,6 +12,7 @@ export type FocusAssessmentModalityOption = {
 };
 
 export function useFocusAssessment() {
+  const router = useRouter();
   const selectedSlugs = ref<SportModalitySlug[]>([]);
   const loading = ref(false);
   const showValidationError = ref(false);
@@ -59,7 +61,7 @@ export function useFocusAssessment() {
     }
   }
 
-  function submit() {
+  async function submit() {
     if (selectedSlugs.value.length === 0) {
       showValidationError.value = true;
       return;
@@ -70,6 +72,7 @@ export function useFocusAssessment() {
     try {
       // Ready for API integration via use case + repository.
       // selectedSlugs.value holds the payload for the next onboarding step.
+      await router.push({ name: 'onboarding-invite' });
     } finally {
       loading.value = false;
     }

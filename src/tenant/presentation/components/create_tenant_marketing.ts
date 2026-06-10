@@ -1,11 +1,17 @@
 import { computed } from 'vue';
 import logoHorizontal from '@horizon/assets/images/logo_horizontal.png';
 import { translate, translation } from '@horizon/i18n/presentation/translation';
+import type { HorizonIconName } from '@horizon/shared/components/icon/horizon_icons';
 
 export type CreateTenantMarketingBenefit = {
-  icon: string;
+  icon: HorizonIconName;
   title: string;
   description: string;
+};
+
+export type CreateTenantMarketingMicrobenefit = {
+  icon: HorizonIconName;
+  text: string;
 };
 
 export function useCreateTenantMarketing() {
@@ -34,30 +40,39 @@ export function useCreateTenantMarketing() {
 
     return [
       {
-        icon: 'groups',
+        icon: 'users-three',
         title: translate('createAdvisory.marketing.benefits.community.title'),
         description: translate('createAdvisory.marketing.benefits.community.description'),
       },
       {
-        icon: 'insights',
+        icon: 'analytics',
         title: translate('createAdvisory.marketing.benefits.analytics.title'),
         description: translate('createAdvisory.marketing.benefits.analytics.description'),
       },
       {
-        icon: 'school',
+        icon: 'calendar-check',
         title: translate('createAdvisory.marketing.benefits.management.title'),
         description: translate('createAdvisory.marketing.benefits.management.description'),
       },
     ];
   });
 
-  const microbenefits = computed(() => {
+  const microbenefits = computed<CreateTenantMarketingMicrobenefit[]>(() => {
     void translation.currentLocale.value;
 
     return [
-      translate('createAdvisory.marketing.microbenefits.trial'),
-      translate('createAdvisory.marketing.microbenefits.noCard'),
-      translate('createAdvisory.marketing.microbenefits.setup'),
+      {
+        icon: 'lock-key',
+        text: translate('createAdvisory.marketing.microbenefits.trial'),
+      },
+      {
+        icon: 'credit-card',
+        text: translate('createAdvisory.marketing.microbenefits.noCard'),
+      },
+      {
+        icon: 'lightning',
+        text: translate('createAdvisory.marketing.microbenefits.setup'),
+      },
     ];
   });
 
