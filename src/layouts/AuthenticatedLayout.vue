@@ -19,7 +19,6 @@
     <q-drawer
       v-model="drawerOpen"
       show-if-above
-      bordered
       :width="drawerWidth"
       :breakpoint="600"
       class="authenticated-layout__drawer"
@@ -43,12 +42,12 @@ const { drawerOpen, drawerWidth, isMobile, toggleDrawer } = useAuthenticatedLayo
 
 <style scoped>
 .authenticated-layout {
-  background: #f4f7f5;
+  background: var(--horizon-page-bg);
 }
 
 .authenticated-layout__header {
-  background: #020806;
-  color: #ffffff;
+  background: var(--horizon-sidebar-bg);
+  color: var(--horizon-on-inverse-surface, #ffffff);
 }
 
 .authenticated-layout__toolbar-title {
@@ -57,11 +56,15 @@ const { drawerOpen, drawerWidth, isMobile, toggleDrawer } = useAuthenticatedLayo
   font-weight: 600;
 }
 
+.authenticated-layout__drawer {
+  border-right: 1px solid var(--horizon-sidebar-edge-border) !important;
+}
+
 .authenticated-layout__drawer :deep(.q-drawer__content) {
-  background: #020806;
+  background: var(--horizon-sidebar-bg);
 }
 
 .authenticated-layout__content {
-  background: #f4f7f5;
+  background: var(--horizon-page-bg);
 }
 </style>

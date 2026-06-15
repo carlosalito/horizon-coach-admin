@@ -18,9 +18,11 @@ export type InviteFirstAthleteForm = {
   deliveryMethod: InviteDeliveryMethod;
 };
 
+import { HorizonIcon } from '@horizon/shared/components/icon/horizon_icons';
+
 export type InviteDeliveryOption = {
   method: InviteDeliveryMethod;
-  icon: string;
+  icon: HorizonIcon;
   title: string;
   description: string;
 };
@@ -67,13 +69,13 @@ export function useInviteFirstAthlete() {
     return [
       {
         method: 'whatsapp',
-        icon: 'chat',
+        icon: HorizonIcon.Chat,
         title: translate('inviteFirstAthlete.delivery.whatsapp.title'),
         description: translate('inviteFirstAthlete.delivery.whatsapp.description'),
       },
       {
         method: 'email',
-        icon: 'mail',
+        icon: HorizonIcon.Mail,
         title: translate('inviteFirstAthlete.delivery.email.title'),
         description: translate('inviteFirstAthlete.delivery.email.description'),
       },

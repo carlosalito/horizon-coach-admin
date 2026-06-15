@@ -80,6 +80,21 @@ export class MenuItemEntity extends BaseEntity {
         route: '/dashboard',
       }),
       new MenuItemEntity({
+        labelKey: 'navigation.menu.athletes',
+        icon: 'users',
+        route: '/athletes',
+      }),
+      new MenuItemEntity({
+        labelKey: 'navigation.menu.coaches',
+        icon: 'coaching',
+        route: '/coaches',
+      }),
+      new MenuItemEntity({
+        labelKey: 'navigation.menu.hubs',
+        icon: 'building',
+        route: '/hubs',
+      }),
+      new MenuItemEntity({
         labelKey: 'navigation.menu.workouts',
         icon: 'fitness_center',
         children: [

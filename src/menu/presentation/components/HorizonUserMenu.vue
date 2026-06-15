@@ -73,6 +73,15 @@
           <q-icon name="chevron_right" size="18px" aria-hidden="true" />
         </q-item-section>
 
+        <q-item-section
+          v-if="item.action === UserMenuAction.theme"
+          side
+          class="horizon-user-menu__language-meta"
+        >
+          <span class="horizon-user-menu__language-code">{{ currentThemeLabel }}</span>
+          <q-icon name="chevron_right" size="18px" aria-hidden="true" />
+        </q-item-section>
+
         <q-menu
           v-if="item.action === UserMenuAction.language"
           anchor="top end"
@@ -93,6 +102,31 @@
             >
               <q-item-section>{{ translate(option.ariaLabelKey) }}</q-item-section>
               <q-item-section v-if="isLocaleActive(option.locale)" side aria-hidden="true">
+                <q-icon name="check" size="18px" color="primary" />
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-menu>
+
+        <q-menu
+          v-if="item.action === UserMenuAction.theme"
+          anchor="top end"
+          self="top start"
+          class="horizon-user-menu__language-popup"
+          transition-show="jump-left"
+          transition-hide="jump-right"
+        >
+          <q-list class="horizon-user-menu__list">
+            <q-item
+              v-for="option in themeOptions"
+              :key="option.variant"
+              v-close-popup
+              clickable
+              class="horizon-user-menu__item"
+              @click="onThemeSelect(option.variant)"
+            >
+              <q-item-section>{{ translate(option.labelKey) }}</q-item-section>
+              <q-item-section v-if="isThemeActive(option.variant)" side aria-hidden="true">
                 <q-icon name="check" size="18px" color="primary" />
               </q-item-section>
             </q-item>
@@ -147,11 +181,15 @@ const {
   localeOptions,
   currentLocaleCode,
   isLocaleActive,
+  themeOptions,
+  currentThemeLabel,
+  isThemeActive,
   labelForItem,
   horizonIconName,
   materialIconName,
   onMenuItemClick,
   onLocaleSelect,
+  onThemeSelect,
   translate,
 } = useHorizonUserMenu();
 </script>
@@ -166,18 +204,18 @@ const {
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: #ffffff;
+  color: var(--horizon-sidebar-text);
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
 .horizon-user-menu__trigger:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--horizon-sidebar-trigger-hover-bg);
 }
 
 .horizon-user-menu__avatar {
   flex-shrink: 0;
-  background: #0f8f32 !important;
+  background: var(--horizon-sidebar-avatar-bg) !important;
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
@@ -205,12 +243,12 @@ const {
 .horizon-user-menu__plan {
   font-family: var(--font-body);
   font-size: 0.8125rem;
-  color: #8a9691;
+  color: var(--horizon-sidebar-text-muted);
 }
 
 .horizon-user-menu__chevron {
   flex-shrink: 0;
-  color: #8a9691;
+  color: var(--horizon-sidebar-text-muted);
   transition: transform 0.2s ease;
 }
 
@@ -222,16 +260,16 @@ const {
 <style>
 .horizon-user-menu__popup {
   min-width: 240px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--horizon-sidebar-border);
   border-radius: 12px;
-  background: #0a1511 !important;
+  background: var(--horizon-sidebar-menu-bg) !important;
 }
 
 .horizon-user-menu__language-popup {
   min-width: 160px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--horizon-sidebar-border);
   border-radius: 12px;
-  background: #0a1511 !important;
+  background: var(--horizon-sidebar-menu-bg) !important;
 }
 
 .horizon-user-menu__header {
@@ -245,17 +283,17 @@ const {
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--horizon-sidebar-menu-text);
 }
 
 .horizon-user-menu__header-plan {
   font-family: var(--font-body);
   font-size: 0.8125rem;
-  color: #8a9691;
+  color: var(--horizon-sidebar-text-muted);
 }
 
 .horizon-user-menu__separator {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: var(--horizon-sidebar-border) !important;
 }
 
 .horizon-user-menu__list {
@@ -265,35 +303,35 @@ const {
 .horizon-user-menu__item {
   min-height: 40px;
   border-radius: 8px;
-  color: #e8ecea;
+  color: var(--horizon-sidebar-menu-item-text);
   font-family: var(--font-body);
   font-size: 0.875rem;
 }
 
 .horizon-user-menu__item:hover {
-  background: rgba(110, 231, 95, 0.08);
+  background: var(--horizon-sidebar-item-hover-bg);
 }
 
 .horizon-user-menu__item--danger {
-  color: #ff8a80;
+  color: var(--horizon-sidebar-danger);
 }
 
 .horizon-user-menu__item-icon {
   min-width: 28px;
-  color: #8a9691;
+  color: var(--horizon-sidebar-text-muted);
 }
 
 .horizon-user-menu__language-meta {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  color: #8a9691;
+  color: var(--horizon-sidebar-text-muted);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
 
 .horizon-user-menu__language-code {
-  color: #a7b0ad;
+  color: var(--horizon-sidebar-text-muted);
 }
 </style>

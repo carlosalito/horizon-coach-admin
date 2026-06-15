@@ -29,7 +29,7 @@
       </template>
       <template v-if="passwordToggle && !multiline" #append>
         <q-btn flat round dense tabindex="-1" @click="togglePasswordVisibility">
-          <HorizonIcon :name="showPassword ? 'eye-off' : 'eye'" size="20px" />
+          <HorizonIcon :name="showPassword ? HorizonIconType.EyeOff : HorizonIconType.Eye" size="20px" />
         </q-btn>
       </template>
     </q-input>
@@ -42,6 +42,7 @@ import {
   type HorizonInputProps,
 } from '@horizon/shared/components/input/horizon_input';
 import HorizonIcon from '@horizon/shared/components/icon/HorizonIcon.vue';
+import { HorizonIcon as HorizonIconType } from '@horizon/shared/components/icon/horizon_icons';
 
 const props = withDefaults(defineProps<HorizonInputProps>(), {
   type: 'text',
@@ -69,11 +70,6 @@ const {
 
 <style scoped>
 .horizon-input {
-  --horizon-input-bg: #ffffff;
-  --horizon-input-border: #d8dee3;
-  --horizon-input-focus: #35c84a;
-  --horizon-input-icon: #9ca3af;
-
   position: relative;
   display: flex;
   flex-direction: column;

@@ -4,6 +4,7 @@ export enum UserMenuAction {
   profile = 'profile',
   settings = 'settings',
   language = 'language',
+  theme = 'theme',
   logout = 'logout',
 }
 
@@ -89,6 +90,11 @@ export class UserMenuItemEntity extends BaseEntity {
         labelKey: 'navigation.userMenu.language',
         action: UserMenuAction.language,
         icon: 'language',
+      }),
+      new UserMenuItemEntity({
+        labelKey: 'navigation.userMenu.theme',
+        action: UserMenuAction.theme,
+        icon: 'palette',
       }),
       new UserMenuItemEntity({
         labelKey: 'navigation.userMenu.logout',

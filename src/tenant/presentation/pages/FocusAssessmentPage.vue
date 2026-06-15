@@ -49,6 +49,7 @@
 
             <HorizonButton
               class="focus-assessment-page__cta"
+              variant="large"
               :label="translate('focusAssessment.submit')"
               icon="send"
               :loading="loading"

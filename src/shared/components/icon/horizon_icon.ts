@@ -1,16 +1,14 @@
 import { computed } from 'vue';
-import {
-  resolveHorizonIconGlyph,
-  type HorizonIconName,
-} from '@horizon/shared/components/icon/horizon_icons';
+import { resolveHorizonIconGlyph } from '@horizon/shared/components/icon/horizon_icons';
+import type { HorizonIcon } from '@horizon/shared/components/icon/horizon_icons';
 
 export type HorizonIconProps = {
-  name: HorizonIconName;
+  name: HorizonIcon;
   size?: string;
 };
 
 type ResolvedHorizonIconProps = {
-  readonly name: HorizonIconName;
+  readonly name: HorizonIcon;
   readonly size: string | undefined;
 };
 

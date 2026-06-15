@@ -37,8 +37,8 @@ const { logoHorizontal, menuItems } = useHorizonSidebar();
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #020806;
-  color: #ffffff;
+  background: var(--horizon-sidebar-bg);
+  color: var(--horizon-sidebar-text);
 }
 
 .horizon-sidebar__header {
@@ -71,6 +71,6 @@ const { logoHorizontal, menuItems } = useHorizonSidebar();
 .horizon-sidebar__footer {
   flex-shrink: 0;
   padding: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--horizon-sidebar-border);
 }
 </style>

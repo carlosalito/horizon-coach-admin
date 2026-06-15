@@ -60,11 +60,6 @@ const {
 
 <style scoped>
 .horizon-select {
-  --horizon-select-bg: #ffffff;
-  --horizon-select-border: #d8dee3;
-  --horizon-select-focus: #35c84a;
-  --horizon-select-placeholder: #9ca3af;
-
   position: relative;
   display: flex;
   flex-direction: column;

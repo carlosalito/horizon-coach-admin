@@ -1,0 +1,48 @@
+// Default theme tokens (green light) — kept in sync with AppColors.greenLight.
+// ThemeManager overrides these at runtime when the app boots.
+
+:root {
+  --horizon-primary: #016326;
+  --horizon-primary-light: #85d98e;
+  --horizon-primary-dark: #297d3c;
+  --horizon-text: #1a1c1e;
+  --horizon-text-muted: #40493f;
+  --horizon-bg: #f9f9fc;
+  --horizon-bg-soft: #f3f3f6;
+  --horizon-surface: #f9f9fc;
+  --horizon-card: #f3f3f6;
+  --horizon-card-border: #bfcabb;
+  --horizon-surface-container-high: #e8e8ea;
+  --horizon-sidebar-bg: #182033;
+  --horizon-page-bg: #f3f3f6;
+  --horizon-sidebar-text: #ffffff;
+  --horizon-sidebar-text-muted: #707a6e;
+  --horizon-sidebar-icon: #85d98e;
+  --horizon-sidebar-item-hover-bg: rgba(133, 217, 142, 0.08);
+  --horizon-sidebar-trigger-hover-bg: rgba(255, 255, 255, 0.05);
+  --horizon-sidebar-border: rgba(133, 217, 142, 0.2);
+  --horizon-sidebar-edge-border: rgba(133, 217, 142, 0.2);
+  --horizon-sidebar-menu-bg: #2f3133;
+  --horizon-sidebar-menu-text: #ffffff;
+  --horizon-sidebar-menu-item-text: #ffffff;
+  --horizon-sidebar-avatar-bg: #297d3c;
+  --horizon-sidebar-danger: #ba1a1a;
+  --horizon-green: var(--horizon-primary);
+  --horizon-green-light: var(--horizon-primary-light);
+  --horizon-green-dark: var(--horizon-primary-dark);
+  --horizon-input-bg: #ffffff;
+  --horizon-input-border: #bfcabb;
+  --horizon-input-focus: var(--horizon-primary);
+  --horizon-input-icon: #40493f;
+  --horizon-select-bg: #ffffff;
+  --horizon-select-border: #bfcabb;
+  --horizon-select-focus: var(--horizon-primary);
+  --horizon-select-placeholder: #40493f;
+  --horizon-button-primary: var(--horizon-primary);
+  --horizon-button-primary-dark: var(--horizon-primary-dark);
+  --horizon-button-primary-soft: rgba(1, 99, 38, 0.08);
+  --horizon-on-primary: #ffffff;
+  --horizon-on-primary-container: #c8ffc8;
+  --horizon-brand-emphasis-bg: #016326;
+  --horizon-brand-emphasis-fg: #ffffff;
+}

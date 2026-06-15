@@ -22,7 +22,7 @@ onMounted(() => {
 <style scoped>
 .dashboard-page {
   min-height: 100%;
-  background: #f4f7f5;
+  background: var(--horizon-page-bg);
 }
 
 .dashboard-page__container {
@@ -36,6 +36,6 @@ onMounted(() => {
   font-family: var(--font-heading);
   font-size: clamp(1.5rem, 2vw, 2rem);
   font-weight: 700;
-  color: #102019;
+  color: var(--horizon-text);
 }
 </style>

@@ -83,7 +83,7 @@ const {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #c8d0cd;
+  color: var(--horizon-sidebar-text-muted);
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 500;
@@ -100,13 +100,13 @@ const {
 }
 
 .horizon-sidebar-item__trigger:hover {
-  background: rgba(110, 231, 95, 0.08);
-  color: #ffffff;
+  background: var(--horizon-sidebar-item-hover-bg);
+  color: var(--horizon-sidebar-text);
 }
 
 .horizon-sidebar-item__trigger--active {
-  background: rgba(110, 231, 95, 0.08);
-  color: #ffffff;
+  background: var(--horizon-sidebar-item-hover-bg);
+  color: var(--horizon-sidebar-text);
 }
 
 .horizon-sidebar-item__icon {
@@ -115,7 +115,7 @@ const {
   align-items: center;
   justify-content: center;
   width: 20px;
-  color: #6ee75f;
+  color: var(--horizon-sidebar-icon);
 }
 
 .horizon-sidebar-item__label {
@@ -125,13 +125,13 @@ const {
 
 .horizon-sidebar-item__chevron {
   flex-shrink: 0;
-  color: #8a9691;
+  color: var(--horizon-sidebar-text-muted);
   transition: transform 0.25s ease;
 }
 
 .horizon-sidebar-item__chevron--expanded {
   transform: rotate(180deg);
-}
+} 
 
 .horizon-sidebar-item__children {
   overflow: hidden;

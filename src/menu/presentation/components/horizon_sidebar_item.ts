@@ -2,10 +2,8 @@ import { computed, ref, watchEffect } from 'vue';
 import { useRoute } from 'vue-router';
 import { useSidebarExpandedState } from '@horizon/menu/presentation/composables/use_sidebar_expanded_state';
 import { translate } from '@horizon/i18n/presentation/translation';
-import {
-  isHorizonIconName,
-  type HorizonIconName,
-} from '@horizon/shared/components/icon/horizon_icons';
+import { isHorizonIconName } from '@horizon/shared/components/icon/horizon_icons';
+import type { HorizonIcon } from '@horizon/shared/components/icon/horizon_icons';
 import type { MenuItemEntity } from '@horizon/menu/domain/entities/menu_item_entity';
 
 export type HorizonSidebarItemProps = {
@@ -34,7 +32,7 @@ export function useHorizonSidebarItem(props: ResolvedHorizonSidebarItemProps) {
 
   const hasChildren = computed(() => (props.item.children?.length ?? 0) > 0);
   const label = computed(() => translate(props.item.labelKey));
-  const horizonIconName = computed<HorizonIconName | undefined>(() => {
+  const horizonIconName = computed<HorizonIcon | undefined>(() => {
     if (!props.item.icon || !isHorizonIconName(props.item.icon)) {
       return undefined;
     }

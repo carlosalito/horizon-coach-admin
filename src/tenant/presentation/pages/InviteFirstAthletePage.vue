@@ -109,6 +109,7 @@
               <div class="invite-first-athlete-page__actions">
                 <HorizonButton
                   type="submit"
+                  variant="large"
                   class="invite-first-athlete-page__cta"
                   :label="translate('inviteFirstAthlete.submit')"
                   icon="send"
@@ -118,7 +119,7 @@
 
                 <HorizonButton
                   class="invite-first-athlete-page__skip"
-                  variant="outlined"
+                  variant="outlined-large"
                   :label="translate('inviteFirstAthlete.skip')"
                   icon="bypass"
                   :disable="loading"

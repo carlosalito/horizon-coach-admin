@@ -1,16 +1,16 @@
 import { computed } from 'vue';
 import logoHorizontal from '@horizon/assets/images/logo_horizontal.png';
 import { translate, translation } from '@horizon/i18n/presentation/translation';
-import type { HorizonIconName } from '@horizon/shared/components/icon/horizon_icons';
+import { HorizonIcon } from '@horizon/shared/components/icon/horizon_icons';
 
 export type CreateTenantMarketingBenefit = {
-  icon: HorizonIconName;
+  icon: HorizonIcon;
   title: string;
   description: string;
 };
 
 export type CreateTenantMarketingMicrobenefit = {
-  icon: HorizonIconName;
+  icon: HorizonIcon;
   text: string;
 };
 
@@ -40,17 +40,17 @@ export function useCreateTenantMarketing() {
 
     return [
       {
-        icon: 'users-three',
+        icon: HorizonIcon.UsersThree,
         title: translate('createAdvisory.marketing.benefits.community.title'),
         description: translate('createAdvisory.marketing.benefits.community.description'),
       },
       {
-        icon: 'analytics',
+        icon: HorizonIcon.Analytics,
         title: translate('createAdvisory.marketing.benefits.analytics.title'),
         description: translate('createAdvisory.marketing.benefits.analytics.description'),
       },
       {
-        icon: 'calendar-check',
+        icon: HorizonIcon.CalendarCheck,
         title: translate('createAdvisory.marketing.benefits.management.title'),
         description: translate('createAdvisory.marketing.benefits.management.description'),
       },
@@ -62,15 +62,15 @@ export function useCreateTenantMarketing() {
 
     return [
       {
-        icon: 'lock-key',
+        icon: HorizonIcon.LockKey,
         text: translate('createAdvisory.marketing.microbenefits.trial'),
       },
       {
-        icon: 'credit-card',
+        icon: HorizonIcon.CreditCard,
         text: translate('createAdvisory.marketing.microbenefits.noCard'),
       },
       {
-        icon: 'lightning',
+        icon: HorizonIcon.Lightning,
         text: translate('createAdvisory.marketing.microbenefits.setup'),
       },
     ];

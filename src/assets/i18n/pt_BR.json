@@ -7,7 +7,8 @@
     "unknown": "Algo deu errado, tente novamente em alguns minutos ou contate o administrador.",
     "tenant_create_failed": "Não foi possível cadastrar sua assessoria esportiva. Tente novamente.",
     "tenant_email_already_exists": "Este e-mail já está em uso.",
-    "dashboard_load_failed": "Não foi possível carregar o dashboard. Tente novamente."
+    "dashboard_load_failed": "Não foi possível carregar o dashboard. Tente novamente.",
+    "user_list_failed": "Não foi possível carregar os usuários. Tente novamente."
   },
   "auth": {
     "signIn": {
@@ -22,6 +23,9 @@
     },
     "menu": {
       "dashboard": "Dashboard",
+      "athletes": "Atletas",
+      "coaches": "Treinadores",
+      "hubs": "Núcleos",
       "workouts": "Treinos",
       "workoutsLibrary": "Biblioteca"
     },
@@ -29,12 +33,63 @@
       "profile": "Meu Perfil",
       "settings": "Configurações",
       "language": "Idioma",
+      "theme": "Tema",
       "logout": "Sair",
-      "planTrial": "Plano Trial"
+      "planTrial": "Plano Trial",
+      "themes": {
+        "green": "Verde Claro",
+        "green-dark": "Verde Escuro",
+        "blue": "Azul Claro",
+        "blue-dark": "Azul Escuro",
+        "red": "Vermelho Claro",
+        "red-dark": "Vermelho Escuro",
+        "gold": "Dourado Claro",
+        "gold-dark": "Dourado Escuro"
+      }
     }
   },
   "dashboard": {
     "welcome": "Bem-vindo de volta, {name}"
+  },
+  "athletes": {
+    "title": "Meus Atletas",
+    "subtitle": "Gerencie o desempenho da sua equipe",
+    "newAthlete": "Novo Atleta",
+    "searchPlaceholder": "Buscar atletas...",
+    "advancedFilters": "Filtros avançados",
+    "empty": "Nenhum atleta encontrado.",
+    "filters": {
+      "all": "Todos",
+      "active": "Ativos",
+      "inactive": "Inativos",
+      "close": "Fechar filtros"
+    },
+    "table": {
+      "athlete": "Atleta",
+      "phone": "Telefone",
+      "hub": "Núcleo",
+      "status": "Status",
+      "actions": "Ações"
+    },
+    "status": {
+      "active": "Ativo",
+      "inactive": "Inativo"
+    },
+    "pagination": {
+      "showing": "Mostrando {count} de {total} atletas",
+      "empty": "Nenhum atleta para exibir"
+    },
+    "insights": {
+      "newEnrollments": "Novas Matrículas (Mês)",
+      "newEnrollmentsCount": "{count} Novos Alunos",
+      "growth": "Crescimento de {percentage}% em relação ao mês anterior",
+      "teamSummary": "Resumo da Equipe",
+      "active": "Ativos",
+      "inactive": "Inativos",
+      "broadcastTitle": "Comunicado Geral",
+      "broadcastDescription": "Enviar notificação para todos os ativos.",
+      "broadcastAction": "Disparar Agora"
+    }
   },
   "createAdvisory": {
     "title": "Cadastre sua assessoria esportiva",

@@ -74,6 +74,7 @@
 
             <HorizonButton
               type="submit"
+              variant="large"
               class="create-tenant-page__cta"
               :label="translate('createAdvisory.submit')"
               icon="rocket"
@@ -82,7 +83,7 @@
             />
 
             <p class="create-tenant-page__cta-note">
-              <HorizonIcon name="lock-key" size="14px" />
+              <HorizonIcon :name="HorizonIconType.LockKey" size="14px" />
               {{ translate('createAdvisory.ctaNote') }}
             </p>
           </q-form>
@@ -106,6 +107,7 @@ import logoMini from '@horizon/assets/images/logo_mini.png';
 import { translate } from '@horizon/i18n/presentation/translation';
 import HorizonButton from '@horizon/shared/components/button/HorizonButton.vue';
 import HorizonIcon from '@horizon/shared/components/icon/HorizonIcon.vue';
+import { HorizonIcon as HorizonIconType } from '@horizon/shared/components/icon/horizon_icons';
 import HorizonInput from '@horizon/shared/components/input/HorizonInput.vue';
 import CreateTenantMarketing from '@horizon/tenant/presentation/components/CreateTenantMarketing.vue';
 import { useCreateTenant } from '@horizon/tenant/presentation/composables/use_create_tenant';

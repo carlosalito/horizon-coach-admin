@@ -7,7 +7,8 @@
     "unknown": "Something went wrong, please try again in a few minutes or contact the administrator.",
     "tenant_create_failed": "Could not create your sports coaching consultancy. Please try again.",
     "tenant_email_already_exists": "This email is already in use.",
-    "dashboard_load_failed": "Could not load the dashboard. Please try again."
+    "dashboard_load_failed": "Could not load the dashboard. Please try again.",
+    "user_list_failed": "Could not load users. Please try again."
   },
   "auth": {
     "signIn": {
@@ -22,6 +23,9 @@
     },
     "menu": {
       "dashboard": "Dashboard",
+      "athletes": "Athletes",
+      "coaches": "Coaches",
+      "hubs": "Hubs",
       "workouts": "Workouts",
       "workoutsLibrary": "Library"
     },
@@ -29,12 +33,63 @@
       "profile": "My Profile",
       "settings": "Settings",
       "language": "Language",
+      "theme": "Theme",
       "logout": "Sign out",
-      "planTrial": "Trial Plan"
+      "planTrial": "Trial Plan",
+      "themes": {
+        "green": "Green Light",
+        "green-dark": "Green Dark",
+        "blue": "Blue Light",
+        "blue-dark": "Blue Dark",
+        "red": "Red Light",
+        "red-dark": "Red Dark",
+        "gold": "Gold Light",
+        "gold-dark": "Gold Dark"
+      }
     }
   },
   "dashboard": {
     "welcome": "Welcome back, {name}"
+  },
+  "athletes": {
+    "title": "My Athletes",
+    "subtitle": "Manage your team's performance",
+    "newAthlete": "New Athlete",
+    "searchPlaceholder": "Search athletes...",
+    "advancedFilters": "Advanced filters",
+    "empty": "No athletes found.",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive",
+      "close": "Close filters"
+    },
+    "table": {
+      "athlete": "Athlete",
+      "phone": "Phone",
+      "hub": "Hub",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "pagination": {
+      "showing": "Showing {count} of {total} athletes",
+      "empty": "No athletes to display"
+    },
+    "insights": {
+      "newEnrollments": "New Enrollments (Month)",
+      "newEnrollmentsCount": "{count} New Athletes",
+      "growth": "{percentage}% growth compared to last month",
+      "teamSummary": "Team Summary",
+      "active": "Active",
+      "inactive": "Inactive",
+      "broadcastTitle": "General Announcement",
+      "broadcastDescription": "Send a notification to all active athletes.",
+      "broadcastAction": "Send Now"
+    }
   },
   "createAdvisory": {
     "title": "Create your sports consultancy",

@@ -7,7 +7,8 @@
     "unknown": "Algo salió mal, inténtalo de nuevo en unos minutos o contacta al administrador.",
     "tenant_create_failed": "No se pudo crear tu asesoría deportiva. Inténtalo de nuevo.",
     "tenant_email_already_exists": "Este correo electrónico ya está en uso.",
-    "dashboard_load_failed": "No se pudo cargar el panel. Inténtalo de nuevo."
+    "dashboard_load_failed": "No se pudo cargar el panel. Inténtalo de nuevo.",
+    "user_list_failed": "No se pudieron cargar los usuarios. Inténtalo de nuevo."
   },
   "auth": {
     "signIn": {
@@ -22,6 +23,9 @@
     },
     "menu": {
       "dashboard": "Dashboard",
+      "athletes": "Atletas",
+      "coaches": "Entrenadores",
+      "hubs": "Núcleos",
       "workouts": "Entrenamientos",
       "workoutsLibrary": "Biblioteca"
     },
@@ -29,12 +33,63 @@
       "profile": "Mi Perfil",
       "settings": "Configuración",
       "language": "Idioma",
+      "theme": "Tema",
       "logout": "Salir",
-      "planTrial": "Plan Trial"
+      "planTrial": "Plan Trial",
+      "themes": {
+        "green": "Verde Claro",
+        "green-dark": "Verde Oscuro",
+        "blue": "Azul Claro",
+        "blue-dark": "Azul Oscuro",
+        "red": "Rojo Claro",
+        "red-dark": "Rojo Oscuro",
+        "gold": "Dorado Claro",
+        "gold-dark": "Dorado Oscuro"
+      }
     }
   },
   "dashboard": {
     "welcome": "Bienvenido de nuevo, {name}"
+  },
+  "athletes": {
+    "title": "Mis Atletas",
+    "subtitle": "Gestiona el rendimiento de tu equipo",
+    "newAthlete": "Nuevo Atleta",
+    "searchPlaceholder": "Buscar atletas...",
+    "advancedFilters": "Filtros avanzados",
+    "empty": "No se encontraron atletas.",
+    "filters": {
+      "all": "Todos",
+      "active": "Activos",
+      "inactive": "Inactivos",
+      "close": "Cerrar filtros"
+    },
+    "table": {
+      "athlete": "Atleta",
+      "phone": "Teléfono",
+      "hub": "Núcleo",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "pagination": {
+      "showing": "Mostrando {count} de {total} atletas",
+      "empty": "No hay atletas para mostrar"
+    },
+    "insights": {
+      "newEnrollments": "Nuevas Inscripciones (Mes)",
+      "newEnrollmentsCount": "{count} Nuevos Alumnos",
+      "growth": "Crecimiento del {percentage}% respecto al mes anterior",
+      "teamSummary": "Resumen del Equipo",
+      "active": "Activos",
+      "inactive": "Inactivos",
+      "broadcastTitle": "Comunicado General",
+      "broadcastDescription": "Enviar notificación a todos los activos.",
+      "broadcastAction": "Enviar Ahora"
+    }
   },
   "createAdvisory": {
     "title": "Crea tu asesoría deportiva",

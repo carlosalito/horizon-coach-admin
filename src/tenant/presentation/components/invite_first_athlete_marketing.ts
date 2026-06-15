@@ -1,9 +1,10 @@
 import { computed } from 'vue';
 import logoHorizontal from '@horizon/assets/images/logo_horizontal.png';
 import { translate, translation } from '@horizon/i18n/presentation/translation';
+import { HorizonIcon } from '@horizon/shared/components/icon/horizon_icons';
 
 export type InviteFirstAthleteMarketingBenefit = {
-  icon: string;
+  icon: HorizonIcon;
   title: string;
   description: string;
 };
@@ -24,17 +25,17 @@ export function useInviteFirstAthleteMarketing() {
 
     return [
       {
-        icon: 'chat',
+        icon: HorizonIcon.Chat,
         title: translate('inviteFirstAthlete.marketing.benefits.communication.title'),
         description: translate('inviteFirstAthlete.marketing.benefits.communication.description'),
       },
       {
-        icon: 'users-three',
+        icon: HorizonIcon.UsersThree,
         title: translate('inviteFirstAthlete.marketing.benefits.engagement.title'),
         description: translate('inviteFirstAthlete.marketing.benefits.engagement.description'),
       },
       {
-        icon: 'rocket',
+        icon: HorizonIcon.Rocket,
         title: translate('inviteFirstAthlete.marketing.benefits.quickStart.title'),
         description: translate('inviteFirstAthlete.marketing.benefits.quickStart.description'),
       },
